@@ -40,3 +40,6 @@ p { margin: 1.2rem 0 0; color: #b7c7da }
 .error { color: #ffcd87 }
 output { display: block; color: #67d8ff; font: bold 2.45rem monospace; letter-spacing: .13em; text-align: center }
 h1 { overflow-wrap: anywhere }
+#privacy { margin-top: .85rem; font-size: .94rem }
+#status:empty { display: none }
+.secondary { margin-top: .65rem; background: transparent; color: #86dcff; border: 1px solid #465970 }
