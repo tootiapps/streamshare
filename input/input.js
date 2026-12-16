@@ -6,7 +6,7 @@ const messages = {
     scan: 'Sur la TV, sélectionnez le téléphone à côté du champ, puis scannez le QR code avec votre appareil photo.',
     send: 'Envoyer à la TV', label: 'Adresse', wait: 'Envoi en cours…',
     prompt: 'Le navigateur peut demander l’accès au réseau local.',
-    privacy: 'StreamShare utilise le réseau local pour envoyer l’adresse chiffrée directement à cette TV.',
+    privacy: 'StreamShare envoie l’adresse chiffrée uniquement à la TV dont vous avez scanné le QR code. Aucun autre appareil du réseau n’est recherché.',
     denied: 'Accès au réseau local bloqué. Vous pouvez l’autoriser dans les paramètres du site ou saisir l’adresse sur la TV.',
     unconfirmed: 'Envoi non confirmé. Vérifiez que le téléphone et la TV sont sur le même réseau. Si le QR code est encore affiché, réessayez ici.',
     retry: 'Réessayer l’envoi',
@@ -20,7 +20,7 @@ const messages = {
     scan: 'Select the phone beside the address on your TV, then scan the QR code with your camera.',
     send: 'Send to TV', label: 'Address', wait: 'Sending…',
     prompt: 'Your browser may ask for local network access.',
-    privacy: 'StreamShare uses the local network to send the encrypted address directly to this TV.',
+    privacy: 'StreamShare sends the encrypted address only to the TV whose QR code you scanned. It doesn’t search your network for other devices.',
     denied: 'Local network access is blocked. Allow it in site settings or enter the address on your TV.',
     unconfirmed: 'Delivery unconfirmed. Check that both devices are on the same network. If the QR code is still visible, try again here.',
     retry: 'Retry sending',
@@ -34,7 +34,7 @@ const messages = {
     scan: 'Wählen Sie auf dem Fernseher das Telefon neben der Adresse und scannen Sie den QR-Code mit Ihrer Kamera.',
     send: 'An den Fernseher senden', label: 'Adresse', wait: 'Wird gesendet…',
     prompt: 'Der Browser fragt eventuell nach Zugriff auf das lokale Netzwerk.',
-    privacy: 'StreamShare sendet die verschlüsselte Adresse über das lokale Netzwerk direkt an diesen Fernseher.',
+    privacy: 'StreamShare sendet die verschlüsselte Adresse nur an den Fernseher, dessen QR-Code Sie gescannt haben. Dabei sucht StreamShare nicht nach anderen Geräten im Netzwerk.',
     denied: 'Der Zugriff auf das lokale Netzwerk ist gesperrt. Erlauben Sie ihn in den Website-Einstellungen oder geben Sie die Adresse am Fernseher ein.',
     unconfirmed: 'Empfang nicht bestätigt. Beide Geräte müssen im selben Netzwerk sein. Ist der QR-Code noch sichtbar, versuchen Sie es hier erneut.',
     retry: 'Erneut senden',
@@ -48,7 +48,7 @@ const messages = {
     scan: 'Selecciona el teléfono junto a la dirección en la TV y escanea el código QR con la cámara.',
     send: 'Enviar a la TV', label: 'Dirección', wait: 'Enviando…',
     prompt: 'El navegador puede pedir acceso a la red local.',
-    privacy: 'StreamShare usa la red local para enviar la dirección cifrada directamente a esta TV.',
+    privacy: 'StreamShare envía la dirección cifrada solo a la TV cuyo código QR has escaneado. No busca otros dispositivos en la red.',
     denied: 'Acceso a la red local bloqueado. Permítelo en la configuración del sitio o escribe la dirección en la TV.',
     unconfirmed: 'Envío sin confirmar. Comprueba que ambos dispositivos estén en la misma red. Si aún ves el código QR, vuelve a intentarlo aquí.',
     retry: 'Volver a enviar',
@@ -62,7 +62,7 @@ const messages = {
     scan: 'Seleziona il telefono accanto all’indirizzo sulla TV e scansiona il codice QR con la fotocamera.',
     send: 'Invia alla TV', label: 'Indirizzo', wait: 'Invio…',
     prompt: 'Il browser potrebbe chiedere di accedere alla rete locale.',
-    privacy: 'StreamShare usa la rete locale per inviare l’indirizzo cifrato direttamente a questa TV.',
+    privacy: 'StreamShare invia l’indirizzo cifrato solo alla TV di cui hai scansionato il codice QR. Non cerca altri dispositivi sulla rete.',
     denied: 'Accesso alla rete locale bloccato. Consentilo nelle impostazioni del sito o inserisci l’indirizzo sulla TV.',
     unconfirmed: 'Invio non confermato. Verifica che i dispositivi siano sulla stessa rete. Se il codice QR è ancora visibile, riprova qui.',
     retry: 'Invia di nuovo',
@@ -76,7 +76,7 @@ const messages = {
     scan: 'Selecione o telefone junto ao endereço na TV e leia o código QR com a câmara.',
     send: 'Enviar para a TV', label: 'Endereço', wait: 'A enviar…',
     prompt: 'O navegador pode pedir acesso à rede local.',
-    privacy: 'O StreamShare usa a rede local para enviar o endereço cifrado diretamente para esta TV.',
+    privacy: 'O StreamShare envia o endereço cifrado apenas para a TV cujo código QR leu. Não procura outros dispositivos na rede.',
     denied: 'Acesso à rede local bloqueado. Permita o acesso nas definições do site ou introduza o endereço na TV.',
     unconfirmed: 'Envio por confirmar. Verifique se os dispositivos estão na mesma rede. Se ainda vir o código QR, tente novamente aqui.',
     retry: 'Reenviar',
@@ -90,7 +90,7 @@ const messages = {
     scan: 'Выберите телефон рядом с адресом на телевизоре и отсканируйте QR-код камерой.',
     send: 'Отправить на ТВ', label: 'Адрес', wait: 'Отправка…',
     prompt: 'Браузер может запросить доступ к локальной сети.',
-    privacy: 'StreamShare использует локальную сеть, чтобы отправить зашифрованный адрес прямо на этот телевизор.',
+    privacy: 'StreamShare отправляет зашифрованный адрес только на телевизор, QR-код которого вы отсканировали. Приложение не ищет другие устройства в сети.',
     denied: 'Доступ к локальной сети заблокирован. Разрешите его в настройках сайта или введите адрес на телевизоре.',
     unconfirmed: 'Доставка не подтверждена. Проверьте, что оба устройства в одной сети. Если QR-код ещё виден, повторите отправку здесь.',
     retry: 'Отправить ещё раз',
@@ -232,8 +232,8 @@ function start(ticket) {
 
   function updatePermission() {
     const state = permission?.state;
-    byId('privacy').textContent = state === 'denied' ? t.denied :
-      state === 'granted' ? t.privacy : t.prompt + ' ' + t.privacy;
+    const notice = state === 'denied' ? t.denied : state === 'granted' ? '' : t.prompt;
+    byId('privacy').textContent = notice ? notice + ' ' + t.privacy : t.privacy;
     if (finished || active || !packet || !output.hidden) return;
     statusLine.textContent = state === 'denied' ? t.denied : t.unconfirmed;
     retry.hidden = false;
