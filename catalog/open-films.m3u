@@ -1,0 +1,18 @@
+#EXTM3U
+# Films by Blender Studio and the Blender Foundation · https://studio.blender.org/films/
+#EXTINF:-1 tvg-id="tmdb-593048" tmdb-id="593048" year="2019" group-title="Blender Studio",Spring
+https://video.blender.org/download/web-videos/3d95fb3d-c866-42c8-9db1-fe82f48ccb95-804.mp4
+#EXTINF:-1 tvg-id="tmdb-10378" tmdb-id="10378" year="2008" group-title="Blender Studio",Big Buck Bunny
+https://video.blender.org/download/web-videos/6402b77c-b61f-4a06-96ca-c8420a2becf4-1080.mp4
+#EXTINF:-1 tvg-id="tmdb-45745" tmdb-id="45745" year="2010" group-title="Blender Studio",Sintel
+https://video.blender.org/download/web-videos/0eb052d0-fd51-43e6-aa33-ecdbf77a5d40-818.mp4
+#EXTINF:-1 tvg-id="tmdb-133701" tmdb-id="133701" year="2012" group-title="Blender Studio",Tears of Steel
+https://video.blender.org/download/web-videos/8533ea43-4271-4a57-9694-e9d0b35e1aa1-800.mp4
+#EXTINF:-1 tvg-id="tmdb-9761" tmdb-id="9761" year="2006" group-title="Blender Studio",Elephants Dream
+https://video.blender.org/download/web-videos/cccc3e60-0291-4ecc-aa56-39b2e2c7d0d5-720.mp4
+#EXTINF:-1 tvg-id="tmdb-358332" tmdb-id="358332" year="2015" group-title="Blender Studio",Cosmos Laundromat: First Cycle
+https://video.blender.org/download/web-videos/f507dfdc-e73e-45a4-9778-d758cbe1ce96-804.mp4
+#EXTINF:-1 tvg-id="tmdb-457784" tmdb-id="457784" year="2017" group-title="Blender Studio",Agent 327: Operation Barbershop
+https://video.blender.org/download/web-videos/264ff760-803e-430e-8d81-15648e904183-804.mp4
+#EXTINF:-1 tvg-id="tmdb-891761" tmdb-id="891761" year="2021" group-title="Blender Studio",Sprite Fright
+https://video.blender.org/download/web-videos/a69d68a5-a0e0-4a80-9d66-49f093c97aaf-804.mp4
