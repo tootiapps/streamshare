@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src http:; form-action http:; base-uri 'none'; object-src 'none'">
+  <title>StreamShare TV</title>
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="input.css">
+  <script src="input.js" defer></script>
+</head>
+<body>
+  <main>
+    <header><img src="logo.svg" width="38" height="38" alt=""> StreamShare</header>
+    <section>
+      <div id="target" hidden>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8"/></svg>
+        <span id="host"></span>
+      </div>
+      <h1 id="title">StreamShare TV</h1>
+      <form hidden autocomplete="off" novalidate>
+        <label id="label" for="address"></label>
+        <input id="address" type="url" inputmode="url" enterkeyhint="send" autocomplete="off" spellcheck="false"
+               autocorrect="off" autocapitalize="off" placeholder="https://…" maxlength="2048" required>
+        <button id="send" type="submit"></button>
+      </form>
+      <div role="status" aria-live="polite">
+        <output hidden id="code"></output>
+        <p id="status">Scan the QR code on your TV.</p>
+      </div>
+      <button id="retry" hidden type="button"></button>
+    </section>
+  </main>
+</body>
+</html>
