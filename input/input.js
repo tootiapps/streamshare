@@ -5,71 +5,99 @@ const messages = {
     fields: ['Vidéo', 'Liste M3U ou JSON', 'Serveur', 'Service', 'Extension ZIP', 'Dépôt', 'Favori web'],
     scan: 'Sur la TV, sélectionnez le téléphone à côté du champ, puis scannez le QR code avec votre appareil photo.',
     send: 'Envoyer à la TV', label: 'Adresse', wait: 'Envoi en cours…',
-    hint: 'Utilisez le même réseau que la TV. Autorisez l’accès au réseau local si demandé. Le QR code reste valable deux minutes.',
+    prompt: 'Le navigateur peut demander l’accès au réseau local.',
+    privacy: 'StreamShare utilise le réseau local pour envoyer l’adresse chiffrée directement à cette TV.',
+    denied: 'Accès au réseau local bloqué. Vous pouvez l’autoriser dans les paramètres du site ou saisir l’adresse sur la TV.',
+    unconfirmed: 'Envoi non confirmé. Vérifiez que le téléphone et la TV sont sur le même réseau. Si le QR code est encore affiché, réessayez ici.',
+    retry: 'Réessayer l’envoi',
+    compare: 'La TV affiche déjà un code ?',
     invalid: 'Vérifiez l’adresse et retirez les identifiants éventuels.',
     check: 'Comparez ce code et le domaine sur la TV. Si tout correspond, choisissez « Utiliser l’adresse » sur la TV.',
-    blocked: 'Si la TV n’affiche aucun code, vérifiez le réseau et les autorisations. Vous pouvez aussi envoyer le message chiffré dans un nouvel onglet, puis revenir ici.',
-    retry: 'Essayer dans un nouvel onglet',
+    tab: 'Essayer dans un nouvel onglet',
   },
   en: {
     fields: ['Video', 'M3U or JSON playlist', 'Server', 'Service', 'Addon ZIP', 'Repository', 'Web bookmark'],
     scan: 'Select the phone beside the address on your TV, then scan the QR code with your camera.',
     send: 'Send to TV', label: 'Address', wait: 'Sending…',
-    hint: 'Use the same network as the TV. Allow local network access if prompted. The QR code is valid for two minutes.',
+    prompt: 'Your browser may ask for local network access.',
+    privacy: 'StreamShare uses the local network to send the encrypted address directly to this TV.',
+    denied: 'Local network access is blocked. Allow it in site settings or enter the address on your TV.',
+    unconfirmed: 'Delivery unconfirmed. Check that both devices are on the same network. If the QR code is still visible, try again here.',
+    retry: 'Retry sending',
+    compare: 'Already see a code on the TV?',
     invalid: 'Check the address and remove any embedded credentials.',
     check: 'Check this code and the domain on your TV. If both match, choose “Use address” on the TV.',
-    blocked: 'If no code appears on your TV, check your network and permissions. You can also send the encrypted message in a new tab and return here.',
-    retry: 'Try in a new tab',
+    tab: 'Try in a new tab',
   },
   de: {
     fields: ['Video', 'M3U- oder JSON-Liste', 'Server', 'Dienst', 'Erweiterung als ZIP', 'Repository', 'Lesezeichen'],
     scan: 'Wählen Sie auf dem Fernseher das Telefon neben der Adresse und scannen Sie den QR-Code mit Ihrer Kamera.',
     send: 'An den Fernseher senden', label: 'Adresse', wait: 'Wird gesendet…',
-    hint: 'Nutzen Sie dasselbe Netzwerk wie der Fernseher. Erlauben Sie bei Bedarf den lokalen Netzwerkzugriff. Der QR-Code gilt zwei Minuten.',
+    prompt: 'Der Browser fragt eventuell nach Zugriff auf das lokale Netzwerk.',
+    privacy: 'StreamShare sendet die verschlüsselte Adresse über das lokale Netzwerk direkt an diesen Fernseher.',
+    denied: 'Der Zugriff auf das lokale Netzwerk ist gesperrt. Erlauben Sie ihn in den Website-Einstellungen oder geben Sie die Adresse am Fernseher ein.',
+    unconfirmed: 'Empfang nicht bestätigt. Beide Geräte müssen im selben Netzwerk sein. Ist der QR-Code noch sichtbar, versuchen Sie es hier erneut.',
+    retry: 'Erneut senden',
+    compare: 'Zeigt der Fernseher schon einen Code?',
     invalid: 'Prüfen Sie die Adresse und entfernen Sie ggf. die Anmeldedaten.',
     check: 'Vergleichen Sie Code und Domain am Fernseher. Stimmen beide überein, wählen Sie dort „Adresse einsetzen“.',
-    blocked: 'Kein Code am Fernseher? Prüfen Sie Netzwerk und Berechtigungen. Sie können die verschlüsselte Nachricht auch in einem neuen Tab senden und hierher zurückkehren.',
-    retry: 'In neuem Tab versuchen',
+    tab: 'In neuem Tab versuchen',
   },
   es: {
     fields: ['Vídeo', 'Lista M3U o JSON', 'Servidor', 'Servicio', 'Extensión ZIP', 'Repositorio', 'Marcador web'],
     scan: 'Selecciona el teléfono junto a la dirección en la TV y escanea el código QR con la cámara.',
     send: 'Enviar a la TV', label: 'Dirección', wait: 'Enviando…',
-    hint: 'Usa la misma red que la TV. Permite el acceso a la red local si se solicita. El código QR dura dos minutos.',
+    prompt: 'El navegador puede pedir acceso a la red local.',
+    privacy: 'StreamShare usa la red local para enviar la dirección cifrada directamente a esta TV.',
+    denied: 'Acceso a la red local bloqueado. Permítelo en la configuración del sitio o escribe la dirección en la TV.',
+    unconfirmed: 'Envío sin confirmar. Comprueba que ambos dispositivos estén en la misma red. Si aún ves el código QR, vuelve a intentarlo aquí.',
+    retry: 'Volver a enviar',
+    compare: '¿Ya ves un código en la TV?',
     invalid: 'Comprueba la dirección y elimina las credenciales si las hay.',
     check: 'Comprueba el código y el dominio en la TV. Si coinciden, elige «Usar dirección» en la TV.',
-    blocked: 'Si la TV no muestra el código, revisa la red y los permisos. También puedes enviar el mensaje cifrado en otra pestaña y volver aquí.',
-    retry: 'Probar en otra pestaña',
+    tab: 'Probar en otra pestaña',
   },
   it: {
     fields: ['Video', 'Lista M3U o JSON', 'Server', 'Servizio', 'Estensione ZIP', 'Repository', 'Preferito web'],
     scan: 'Seleziona il telefono accanto all’indirizzo sulla TV e scansiona il codice QR con la fotocamera.',
     send: 'Invia alla TV', label: 'Indirizzo', wait: 'Invio…',
-    hint: 'Usa la stessa rete della TV. Consenti l’accesso alla rete locale se richiesto. Il codice QR è valido per due minuti.',
+    prompt: 'Il browser potrebbe chiedere di accedere alla rete locale.',
+    privacy: 'StreamShare usa la rete locale per inviare l’indirizzo cifrato direttamente a questa TV.',
+    denied: 'Accesso alla rete locale bloccato. Consentilo nelle impostazioni del sito o inserisci l’indirizzo sulla TV.',
+    unconfirmed: 'Invio non confermato. Verifica che i dispositivi siano sulla stessa rete. Se il codice QR è ancora visibile, riprova qui.',
+    retry: 'Invia di nuovo',
+    compare: 'La TV mostra già un codice?',
     invalid: 'Controlla l’indirizzo e rimuovi eventuali credenziali.',
     check: 'Verifica il codice e il dominio sulla TV. Se corrispondono, scegli «Usa indirizzo» sulla TV.',
-    blocked: 'Se la TV non mostra il codice, verifica rete e autorizzazioni. Puoi anche inviare il messaggio cifrato in una nuova scheda e tornare qui.',
-    retry: 'Prova in una nuova scheda',
+    tab: 'Prova in una nuova scheda',
   },
   pt: {
     fields: ['Vídeo', 'Lista M3U ou JSON', 'Servidor', 'Serviço', 'Extensão ZIP', 'Repositório', 'Favorito da web'],
     scan: 'Selecione o telefone junto ao endereço na TV e leia o código QR com a câmara.',
     send: 'Enviar para a TV', label: 'Endereço', wait: 'A enviar…',
-    hint: 'Use a mesma rede da TV. Permita o acesso à rede local se solicitado. O código QR é válido por dois minutos.',
+    prompt: 'O navegador pode pedir acesso à rede local.',
+    privacy: 'O StreamShare usa a rede local para enviar o endereço cifrado diretamente para esta TV.',
+    denied: 'Acesso à rede local bloqueado. Permita o acesso nas definições do site ou introduza o endereço na TV.',
+    unconfirmed: 'Envio por confirmar. Verifique se os dispositivos estão na mesma rede. Se ainda vir o código QR, tente novamente aqui.',
+    retry: 'Reenviar',
+    compare: 'A TV já mostra um código?',
     invalid: 'Verifique o endereço e remova eventuais credenciais.',
     check: 'Verifique o código e o domínio na TV. Se coincidirem, escolha «Usar endereço» na TV.',
-    blocked: 'Se a TV não mostrar o código, verifique a rede e as permissões. Também pode enviar a mensagem cifrada num novo separador e voltar aqui.',
-    retry: 'Tentar num novo separador',
+    tab: 'Tentar num novo separador',
   },
   ru: {
     fields: ['Видео', 'Список M3U или JSON', 'Сервер', 'Сервис', 'ZIP расширения', 'Репозиторий', 'Веб-закладка'],
     scan: 'Выберите телефон рядом с адресом на телевизоре и отсканируйте QR-код камерой.',
     send: 'Отправить на ТВ', label: 'Адрес', wait: 'Отправка…',
-    hint: 'Подключитесь к той же сети, что и телевизор. Разрешите доступ к локальной сети при запросе. QR-код действует две минуты.',
+    prompt: 'Браузер может запросить доступ к локальной сети.',
+    privacy: 'StreamShare использует локальную сеть, чтобы отправить зашифрованный адрес прямо на этот телевизор.',
+    denied: 'Доступ к локальной сети заблокирован. Разрешите его в настройках сайта или введите адрес на телевизоре.',
+    unconfirmed: 'Доставка не подтверждена. Проверьте, что оба устройства в одной сети. Если QR-код ещё виден, повторите отправку здесь.',
+    retry: 'Отправить ещё раз',
+    compare: 'На телевизоре уже есть код?',
     invalid: 'Проверьте адрес и удалите из него учётные данные.',
     check: 'Сверьте код и домен на телевизоре. Если всё верно, выберите «Использовать адрес» на ТВ.',
-    blocked: 'Если на ТВ нет кода, проверьте сеть и разрешения. Можно отправить зашифрованное сообщение в новой вкладке и вернуться сюда.',
-    retry: 'Открыть в новой вкладке',
+    tab: 'Открыть в новой вкладке',
   },
 };
 
@@ -135,6 +163,15 @@ function sendInTab(endpoint, packet) {
   post.remove();
 }
 
+// Querying the permission does not open a prompt. Only a user-initiated POST contacts the TV.
+async function localPermission() {
+  try {
+    return await navigator.permissions.query({ name: 'local-network' });
+  } catch {
+    return null;
+  }
+}
+
 function start(ticket) {
   if (!ticket) {
     statusLine.textContent = t.scan;
@@ -145,19 +182,134 @@ function start(ticket) {
   byId('host').textContent = 'TV · ' + ticket.host;
   byId('label').textContent = t.label;
   if (['zip', 'repository'].includes(ticket.field)) byId('label').textContent += ' HTTPS';
+
   const send = byId('send');
+  const retry = byId('retry');
+  const compare = byId('compare');
+  const tab = byId('tab');
+  const output = byId('code');
   send.textContent = t.send;
-  statusLine.textContent = t.hint;
-  const expiry = setTimeout(() => {
+  retry.textContent = t.retry;
+  compare.textContent = t.compare;
+  tab.textContent = t.tab;
+
+  let permission;
+  let packet;
+  let code;
+  let active;
+  let finished = false;
+  const deadline = Date.now() + 120000;
+  const expiry = setTimeout(expire, 120000);
+
+  function hideActions() {
+    retry.hidden = compare.hidden = tab.hidden = true;
+  }
+
+  function finish() {
+    finished = true;
+    clearTimeout(expiry);
+    active?.abort();
     ticket.bytes.fill(0);
-    form.hidden = byId('retry').hidden = true;
+    packet = null;
     input.value = '';
+    form.hidden = true;
+    hideActions();
+    if (permission) permission.onchange = null;
+  }
+
+  function expire() {
+    finish();
+    output.hidden = true;
     statusLine.textContent = t.scan;
-  }, 120000);
+  }
+
+  function showCode() {
+    finish();
+    output.textContent = code;
+    output.hidden = false;
+    statusLine.textContent = t.check;
+  }
+
+  function updatePermission() {
+    const state = permission?.state;
+    byId('privacy').textContent = state === 'denied' ? t.denied :
+      state === 'granted' ? t.privacy : t.prompt + ' ' + t.privacy;
+    if (finished || active || !packet || !output.hidden) return;
+    statusLine.textContent = state === 'denied' ? t.denied : t.unconfirmed;
+    retry.hidden = false;
+    compare.hidden = state === 'denied';
+    // Browsers without local network permission support may block a cross-origin fetch.
+    tab.hidden = !!permission;
+  }
+
+  updatePermission();
+  localPermission().then(result => {
+    if (finished || !result) return;
+    permission = result;
+    permission.onchange = updatePermission;
+    updatePermission();
+  });
+
+  async function transmit(autoRetry = false) {
+    if (finished || active || !packet) return;
+    if (Date.now() >= deadline) return expire();
+    hideActions();
+    output.hidden = true;
+    statusLine.textContent = t.wait;
+    const controller = new AbortController();
+    active = controller;
+    // Leave time to read the browser prompt. Once granted, bound the network wait.
+    const observed = permission;
+    let timeout;
+    function limitNetworkWait() {
+      clearTimeout(timeout);
+      if (observed?.state === 'prompt') return;
+      timeout = setTimeout(() => controller.abort(), observed ? 12000 : 45000);
+    }
+    limitNetworkWait();
+    observed?.addEventListener('change', limitNetworkWait);
+    let received = false;
+    try {
+      const result = await fetch(ticket.endpoint, {
+        method: 'POST', credentials: 'omit', cache: 'no-store', redirect: 'error',
+        targetAddressSpace: 'local', signal: controller.signal, body: new URLSearchParams({ p: packet }),
+      });
+      received = result.status === 204;
+    } catch {
+      // The reply may have been lost. The TV can accept the sealed packet only once.
+    } finally {
+      clearTimeout(timeout);
+      observed?.removeEventListener('change', limitNetworkWait);
+      active = null;
+    }
+    if (finished) return;
+    if (received) return showCode();
+    if (autoRetry && permission && permission.state !== 'denied') {
+      // Some browsers report the new permission just after rejecting the first request.
+      await new Promise(resolve => setTimeout(resolve, 400));
+      if (finished) return;
+      if (permission.state === 'granted') return transmit();
+    }
+    updatePermission();
+  }
+
+  retry.onclick = () => transmit();
+  compare.onclick = () => {
+    compare.hidden = true;
+    output.textContent = code;
+    output.hidden = false;
+    statusLine.textContent = t.check;
+  };
+  tab.onclick = () => {
+    if (finished || Date.now() >= deadline) return expire();
+    sendInTab(ticket.endpoint, packet);
+    tab.hidden = true;
+    compare.onclick();
+  };
 
   form.onsubmit = async event => {
     event.preventDefault();
-    if (send.disabled) return;
+    if (finished || send.disabled) return;
     const address = input.value.trim();
     if (!valid(address, ticket.field)) {
       statusLine.textContent = t.invalid;
@@ -165,44 +317,21 @@ function start(ticket) {
       input.focus();
       return;
     }
-    clearTimeout(expiry);
+    const firstPermission = !permission || permission.state === 'prompt';
     send.disabled = input.disabled = true;
     statusLine.className = '';
     statusLine.textContent = t.wait;
-    const code = String(100000 + crypto.getRandomValues(new Uint32Array(1))[0] % 900000);
-    let packet;
+    code = String(100000 + crypto.getRandomValues(new Uint32Array(1))[0] % 900000);
     try {
-      packet = await seal(ticket, address, code);
+      const sealed = await seal(ticket, address, code);
+      if (finished) return;
+      packet = sealed;
     } catch {
-      statusLine.textContent = t.scan;
-      form.hidden = true;
-      return;
+      return expire();
     } finally { input.value = ''; }
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 15000);
-    try {
-      const result = await fetch(ticket.endpoint, {
-        method: 'POST', credentials: 'omit', cache: 'no-store', redirect: 'error',
-        targetAddressSpace: 'local', signal: controller.signal, body: new URLSearchParams({ p: packet }),
-      });
-      if (result.status !== 204) throw Error();
-      statusLine.textContent = t.check;
-    } catch {
-      statusLine.textContent = t.check + ' ' + t.blocked;
-      const retry = byId('retry');
-      retry.hidden = false;
-      retry.textContent = t.retry;
-      retry.onclick = () => {
-        retry.disabled = true;
-        sendInTab(ticket.endpoint, packet);
-      };
-    } finally {
-      clearTimeout(timeout);
-      form.hidden = true;
-      byId('title').textContent = new URL(address).hostname;
-      byId('code').textContent = code;
-      byId('code').hidden = false;
-    }
+    form.hidden = true;
+    byId('title').textContent = new URL(address).hostname;
+    await transmit(firstPermission);
   };
 }
 

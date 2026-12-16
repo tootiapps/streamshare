@@ -7,8 +7,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src http:; form-action http:; base-uri 'none'; object-src 'none'">
   <title>StreamShare TV</title>
   <link rel="icon" href="logo.svg">
-  <link rel="stylesheet" href="input.css">
-  <script src="input.js" defer></script>
+  <link rel="stylesheet" href="input.css?v=2">
+  <script src="input.js?v=2" defer></script>
 </head>
 <body>
   <main>
@@ -23,13 +23,16 @@
         <label id="label" for="address"></label>
         <input id="address" type="url" inputmode="url" enterkeyhint="send" autocomplete="off" spellcheck="false"
                autocorrect="off" autocapitalize="off" placeholder="https://…" maxlength="2048" required>
+        <p id="privacy"></p>
         <button id="send" type="submit"></button>
       </form>
       <div role="status" aria-live="polite">
         <output hidden id="code"></output>
-        <p id="status">Scan the QR code on your TV.</p>
+        <p id="status"></p>
       </div>
       <button id="retry" hidden type="button"></button>
+      <button id="compare" class="secondary" hidden type="button"></button>
+      <button id="tab" class="secondary" hidden type="button"></button>
     </section>
   </main>
 </body>
