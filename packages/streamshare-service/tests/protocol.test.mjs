@@ -25,6 +25,18 @@ test('keeps the shipped compatibility matrix aligned with the package version', 
   assert.match(compatibility.application.latestTested, /^\d+\.\d+\.\d+$/);
 });
 
+test('allows season zero for specials while keeping episode numbers positive', () => {
+  const tmdb = { id: 1399, type: 'tvShow' };
+  const season = { type: 'season', title: 'Specials', tmdb, seasonNumber: 0 };
+  const episode = { type: 'episode', tmdb, season: 0, episode: 1, links: [{ href: '/special.mp4' }] };
+  assert.equal(isStreamShareResponse({ items: [season, episode] }), true);
+  for (const invalid of [-1, 0.1, null, '0']) {
+    assert.equal(isStreamShareResponse({ items: [{ ...season, seasonNumber: invalid }] }), false);
+    assert.equal(isStreamShareResponse({ items: [{ ...episode, season: invalid }] }), false);
+  }
+  assert.equal(isStreamShareResponse({ items: [{ ...episode, episode: 0 }] }), false);
+});
+
 test('defines and validates a service manifest', () => {
   const manifest = defineService({
     protocolVersion: 1,

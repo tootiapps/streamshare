@@ -6,7 +6,7 @@
   },
   "application": {
     "minimum": "3.13.0",
-    "latestTested": "3.13.1"
+    "latestTested": "3.14.0"
   },
   "platforms": {
     "androidInteractive": true,

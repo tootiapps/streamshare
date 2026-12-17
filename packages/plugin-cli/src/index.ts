@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { repositoryCommand } from './repository.js';
 import express from 'express';
 import { WebSocketServer, WebSocket } from 'ws';
 import chokidar from 'chokidar';
@@ -108,9 +109,27 @@ function getEntryPoint() {
   return entryPoint;
 }
 
-function validateProject(applicationVersion?: string) {
+function validateProject(applicationVersion?: string, tv = false) {
   const {manifest, manifestPath} = loadManifest();
   const entryPoint = getEntryPoint();
+  if (tv) {
+    if (manifest.type !== 'source' && manifest.type !== 'automation') {
+      throw new Error('TV development supports source and automation addons only.');
+    }
+    if (!manifest.main.endsWith('.js')) throw new Error('TV requires a .js entry script.');
+    const events = new Set(['app:started', 'plugin:installed', 'media:started', 'media:progress', 'media:ended']);
+    for (const {event} of manifest.subscriptions ?? []) {
+      if (!events.has(event)) console.warn(`[CLI] TV ignores unknown event '${event}'.`);
+      if (manifest.adult && event.startsWith('media:')) {
+        console.warn('[CLI] Protected TV addons cannot receive playback events.');
+      }
+    }
+    for (const file of [manifest.main, manifest.icon]) {
+      if (file && !file.split('/').every(part => /^[A-Za-z0-9._-]+$/.test(part) && part !== '.' && part !== '..')) {
+        throw new Error('TV package paths must use simple file names and forward slashes.');
+      }
+    }
+  }
   if (applicationVersion) assertPluginCompatibleWithApplication(manifest, applicationVersion);
   console.log(`[CLI] Manifest valid: ${manifest.id}@${manifest.version} (${manifest.type})`);
   console.log(`[CLI] Entry point: ${entryPoint} -> ${manifest.main}`);
@@ -139,9 +158,9 @@ async function compile(entryPoint: string, mainOut: string, isProduction = false
 }
 
 // Command: Dev Mode (Start local HTTP/WS server and watch file changes)
-async function runDevMode(port: number, applicationVersion?: string) {
+async function runDevMode(port: number, applicationVersion?: string, tv = false) {
   console.log(`[CLI] Starting StreamShare plugins development server...`);
-  const {manifest, manifestPath, entryPoint} = validateProject(applicationVersion);
+  const {manifest, manifestPath, entryPoint} = validateProject(applicationVersion, tv);
   const mainOut = manifest.main || 'dist/index.js';
 
   // Initial build
@@ -151,8 +170,31 @@ async function runDevMode(port: number, applicationVersion?: string) {
 
   const app = express();
 
-  // Allow CORS
-  app.use((_req, res, next) => {
+  // Keep the last complete TV build available while files are being edited.
+  function tvFiles(project: PluginManifest) {
+    const files = new Map<string, Buffer>();
+    const put = (name: string, value: Buffer, limit: number) => {
+      if (!value.length || value.length > limit) throw new Error(`${name} must be 1 to ${limit} bytes for TV.`);
+      files.set('/' + name, value);
+    };
+    put('manifest.json', Buffer.from(JSON.stringify(project)), 65536);
+    put(project.main, fs.readFileSync(project.main), 2 * 1024 * 1024);
+    if (project.icon) put(project.icon, fs.readFileSync(project.icon), MAX_ICON_BYTES);
+    return files;
+  }
+  let published = tv ? tvFiles(manifest) : undefined;
+  if (tv) {
+    app.use((req, res) => {
+      const file = published?.get(req.path);
+      if (req.headers.origin || !file || !['GET', 'HEAD'].includes(req.method)) {
+        res.sendStatus(404);
+        return;
+      }
+      res.set('Cache-Control', 'no-store').type(path.extname(req.path)).send(file);
+    });
+  }
+
+  if (!tv) app.use((_req, res, next) => {
     res.header('Access-Control-Allow-Origin', '*');
     res.header('Access-Control-Allow-Headers', '*');
     next();
@@ -167,7 +209,7 @@ async function runDevMode(port: number, applicationVersion?: string) {
   app.use(express.static(cwd));
 
   const server = await new Promise<ReturnType<typeof app.listen>>((resolve, reject) => {
-    const candidate = app.listen(port, '0.0.0.0');
+    const candidate = app.listen(port, tv ? '127.0.0.1' : '0.0.0.0');
     const onError = (error: unknown) => {
       candidate.off('listening', onListening);
       reject(new Error(`Development server could not listen on port ${port}: ${errorMessage(error)}`));
@@ -181,13 +223,14 @@ async function runDevMode(port: number, applicationVersion?: string) {
   });
 
   console.log(`[CLI] HTTP server: http://localhost:${port}`);
-  for (const address of deviceAddresses(port)) {
+  if (tv) console.log(`[CLI] TV: adb reverse tcp:${port} tcp:${port}`);
+  else for (const address of deviceAddresses(port)) {
     console.log(`[CLI] Device address: ${address}`);
   }
   console.log(`[CLI] Ready to test in development mode.`);
 
   // WebSocket Server for logs and HMR
-  const wss = new WebSocketServer({ server });
+  const wss = new WebSocketServer({ server, verifyClient: ({ req }: { req: import('node:http').IncomingMessage }) => !tv || !req.headers.origin });
   const clients = new Set<WebSocket>();
 
   wss.on('connection', (ws) => {
@@ -221,15 +264,20 @@ async function runDevMode(port: number, applicationVersion?: string) {
   });
 
   // Watcher
-  const watcher = chokidar.watch(['src/**/*', 'assets/**/*', 'manifest.json'], {
+  let outputPath = path.resolve(mainOut);
+  const watcher = chokidar.watch(['src', 'assets', 'manifest.json'], {
     ignored: /(^|[\/\\])\../,
     persistent: true,
+    ignoreInitial: true,
   });
 
-  watcher.on('change', async (filePath) => {
+  async function rebuild(filePath: string) {
     console.log(`[CLI] File change detected: ${filePath}`);
-    const success = await compile(entryPoint, mainOut, false);
+    const project = validateProject(applicationVersion, tv);
+    outputPath = path.resolve(project.manifest.main);
+    const success = await compile(project.entryPoint, project.manifest.main, false);
     if (success) {
+      if (tv) published = tvFiles(project.manifest);
       console.log(`[CLI] HMR notification (Reload) sent to connected clients...`);
       const reloadMsg = JSON.stringify({ type: 'RELOAD' });
       for (const client of clients) {
@@ -238,11 +286,23 @@ async function runDevMode(port: number, applicationVersion?: string) {
         }
       }
     }
+  }
+  let pending = Promise.resolve();
+  let debounce: ReturnType<typeof setTimeout>;
+  watcher.on('all', (event, filePath) => {
+    if (event !== 'add' && event !== 'change' && event !== 'unlink') return;
+    if (path.resolve(filePath) === outputPath) return;
+    clearTimeout(debounce);
+    debounce = setTimeout(() => {
+      pending = pending.then(() => rebuild(filePath)).catch(error => {
+        console.error(`[CLI] [Error] Reload failed: ${errorMessage(error)}`);
+      });
+    }, 100);
   });
 }
 
 // Command: Packaging (Create a .zip archive ready for distribution)
-async function packagePlugin(applicationVersion?: string) {
+async function packagePlugin(applicationVersion?: string, output?: string) {
   console.log(`[CLI] Preparing plugin package (Packaging)...`);
   const {manifest, manifestPath, entryPoint} = validateProject(applicationVersion);
   const mainOut = manifest.main || 'dist/index.js';
@@ -280,7 +340,12 @@ async function packagePlugin(applicationVersion?: string) {
 
   // Zip filename format: <plugin-id>-<version>.zip
   const zipName = `${manifest.id}-${manifest.version}.zip`;
-  const zipPath = path.join(cwd, zipName);
+  const zipPath = path.resolve(output || cwd, zipName);
+  if (output) {
+    fs.mkdirSync(output, {recursive: true});
+    // A rebuild of the same version must preserve its digest.
+    for (const entry of zip.getEntries()) entry.header.time = new Date(2000, 0, 1);
+  }
 
   try {
     zip.writeZip(zipPath);
@@ -295,14 +360,20 @@ function printHelp() {
   console.log(`StreamShare addon CLI
 
 Usage:
-  streamshare-plugin-cli dev [--port <port>] [--app-version <version>]
-  streamshare-plugin-cli validate [--app-version <version>]
-  streamshare-plugin-cli build [--app-version <version>]
+  streamshare-plugin-cli dev [--port <port>] [--app-version <version>] [--tv]
+  streamshare-plugin-cli validate [--app-version <version>] [--tv]
+  streamshare-plugin-cli build [--app-version <version>] [--output <directory>]
+  streamshare-plugin-cli repo keygen <private.pem>
+  streamshare-plugin-cli repo fingerprint <publisher.pem>
+  streamshare-plugin-cli repo sign <descriptor.json> <private.pem>
+  streamshare-plugin-cli repo verify <index.json> [expected-key-sha256]
+  streamshare-plugin-cli repo serve <index.json> <cert.pem> <tls-key.pem> [port]
   streamshare-plugin-cli package [--app-version <version>]
   streamshare-plugin-cli --version
 
 Commands:
   dev       Validate, compile, serve and reload an addon during development.
+  --tv      Check TV addon support. In dev, serve only the manifest, script and icon on loopback for adb reverse.
   validate  Validate manifest.json, its icon and the source entry point.
   build     Create the installation ZIP (alias: package).
 `);
@@ -324,11 +395,16 @@ async function main() {
   const applicationVersion = optionValue(args, '--app-version');
 
   if (command === 'dev') {
-    await runDevMode(developmentPort(args), applicationVersion);
+    const tv = args.includes('--tv');
+    const port = developmentPort(args);
+    if (tv && port < 1024) throw new Error('TV development requires a port from 1024 to 65535.');
+    await runDevMode(port, applicationVersion, tv);
   } else if (command === 'validate') {
-    validateProject(applicationVersion);
+    validateProject(applicationVersion, args.includes('--tv'));
   } else if (command === 'build' || command === 'package') {
-    await packagePlugin(applicationVersion);
+    await packagePlugin(applicationVersion, optionValue(args, '--output'));
+  } else if (command === 'repo') {
+    repositoryCommand(args);
   } else {
     throw new Error(`Unknown command '${command}'. Run with --help to list supported commands.`);
   }

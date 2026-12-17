@@ -14,7 +14,7 @@ The Hello addon is the smallest complete StreamShare automation addon. It demons
   "id": "com.tootiapps.streamshare.hello",
   "name": "Hello StreamShare",
   "version": "1.0.0",
-  "compatibleVersion": "^3.13.0",
+  "compatibleVersion": "^3.13.0 || 4.0.0-tv",
   "type": "automation",
   "main": "dist/index.js",
   "author": "TootiApps",

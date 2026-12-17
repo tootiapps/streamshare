@@ -58,6 +58,7 @@ function readSearch(request: Request): CatalogSearch {
         tmdbId: optionalInteger(queryValue(request, 'tmdbId', 'tmdb_id')),
         year: optionalInteger(queryValue(request, 'year', 'y')),
         genreTmdbIds: genres?.length ? genres : undefined,
+        includeSpecials: queryValue(request, 'includeSpecials') === '1',
         season: optionalInteger(queryValue(request, 'season', 's')),
         episode: optionalInteger(queryValue(request, 'episode', 'e', 'ep')),
         sortBy,

@@ -9,6 +9,8 @@ The homepage brings together useful shortcuts from your configured content sourc
 
 The available rows depend on your playback activity, configured sources, the sources selected in the [Media Hub](./media-hub.md#choose-your-sources), and the metadata currently available for their media.
 
+On Android TV, choose [**Add**](./tv.md#add-content-on-android-tv) to open a video, import a list, install an addon or connect a server. This shortcut remains available after setup.
+
 ## Homepage sections
 
 | Section | What it is for | Where to configure it |

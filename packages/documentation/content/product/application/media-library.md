@@ -45,4 +45,8 @@ File and URL-based JSON list import, JSON export and source-URL synchronization 
 
 Choose the Media Library scan action to look for items whose movie, series or episode information has not been identified. Review the exclusions report for items that could not be matched or that you chose to exclude.
 
+On Android TV, open **Settings > Sources & Content > My lists** and select **Scan my collection with TMDB**. To scan one list, open its actions and select **Identify titles with TMDB**. Review the number of eligible links before starting. StreamShare searches TMDB for missing matches in accessible lists. It accepts a unique match for the title, media type and year. Titles with missing years or ambiguous results stay unidentified.
+
+Choose **Stop** to interrupt the scan. Saved matches remain available, so the next scan can skip them. You can then [send identified titles to Trakt](./settings.md#trakt).
+
 See [Media information and TMDB](./media-metadata.md) to understand matching and refresh behavior.

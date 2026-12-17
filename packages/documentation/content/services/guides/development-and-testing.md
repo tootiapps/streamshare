@@ -41,6 +41,14 @@ Recommended status codes include `400` for invalid request values, `401` or `403
 
 ## Local device testing
 
+### Android TV with local port forwarding
+
+On Android TV development builds with port forwarding, start a protocol v1 service with a GET search endpoint that declares the query and media type roles. Run `adb reverse tcp:4046 tcp:4046` and enter `http://127.0.0.1:4046/` in **Settings → Sources and content → Add service**. Replace 4046 throughout if your service uses another port.
+
+Verify the service name and address before adding it. Test a title search, open a series and play a sample episode. Remove the test service and run `adb reverse --remove tcp:4046` when finished. Use HTTPS for a remote service. For builds with service sign-in, repeat with Basic authentication, a Bearer API key and a device code. Test invalid credentials and session renewal. If the activation page uses a loopback address, open it on the development computer. Use a reachable HTTPS address for testing activation from another device.
+
+### Devices with local network access
+
 Run the service on an address reachable from the test device. On a virtual device, `localhost` refers to that device rather than to the development computer. Use the host address exposed by the emulator; a commonly used host-loopback alias is `10.0.2.2`, so a service listening on port `4046` can be configured as:
 
 ```text

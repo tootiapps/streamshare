@@ -229,6 +229,68 @@ function assertAction(value: unknown, path: string): asserts value is PluginActi
   }
 }
 
+function translationObject(value: unknown, path: string, allowed: string[]) {
+  const block = requireRecord(value, path);
+  for (const key of Object.keys(block)) {
+    if (!allowed.includes(key)) fail(`unexpected translation property '${key}'.`, `${path}.${key}`);
+    if (key === 'label' || key === 'description') requireString(block[key], `${path}.${key}`);
+  }
+  return block;
+}
+
+function translatedFields(value: unknown, path: string, fields: (ConfigField | ActionInput)[] = []) {
+  if (value === undefined) return;
+  for (const [key, labels] of Object.entries(requireRecord(value, path))) {
+    const field = fields.find(entry => entry.key === key);
+    const fieldPath = `${path}.${key}`;
+    if (!field) fail('unknown field.', fieldPath);
+    const translated = translationObject(labels, fieldPath, ['label', 'options']);
+    if (translated.options === undefined) continue;
+    if (field.type !== 'select') fail('only select fields have choices.', fieldPath + '.options');
+    for (const [option, label] of Object.entries(requireRecord(translated.options, fieldPath + '.options'))) {
+      const optionPath = `${fieldPath}.options.${option}`;
+      if (field.options?.filter(entry => String(entry.value) === option).length !== 1) {
+        fail('unknown or ambiguous option value.', optionPath);
+      }
+      requireString(label, optionPath);
+    }
+  }
+}
+
+function assertTranslations(manifest: PluginManifest): void {
+  if (manifest.translations === undefined) return;
+  const placeholders = new Map<string, string>();
+  const locales = new Set<string>();
+  for (const [locale, raw] of Object.entries(requireRecord(manifest.translations, 'translations'))) {
+    const path = 'translations.' + locale;
+    if (!/^[a-z]{2,3}(?:-(?:[a-z]{2}|\d{3}))?$/i.test(locale) || locales.has(locale.toLowerCase())) {
+      fail('invalid or duplicate language tag.', path);
+    }
+    locales.add(locale.toLowerCase());
+    const block = translationObject(raw, path, ['description', 'config', 'actions', 'messages']);
+    translatedFields(block.config, path + '.config', manifest.config);
+    if (block.actions !== undefined) {
+      for (const [id, value] of Object.entries(requireRecord(block.actions, path + '.actions'))) {
+        const action = manifest.actions?.find(entry => entry.id === id);
+        const actionPath = `${path}.actions.${id}`;
+        if (!action) fail('unknown action.', actionPath);
+        const translated = translationObject(value, actionPath, ['label', 'description', 'inputs']);
+        translatedFields(translated.inputs, actionPath + '.inputs', action.inputs);
+      }
+    }
+    if (block.messages !== undefined) {
+      for (const [key, text] of Object.entries(requireRecord(block.messages, path + '.messages'))) {
+        const messagePath = `${path}.messages.${key}`;
+        requireStableId(key, messagePath);
+        const tokens = requireString(text, messagePath).match(/\{[a-zA-Z][a-zA-Z0-9_]*\}/g);
+        const names = [...new Set(tokens)].sort().join(',');
+        if (placeholders.has(key) && placeholders.get(key) !== names) fail('inconsistent placeholders.', messagePath);
+        placeholders.set(key, names);
+      }
+    }
+  }
+}
+
 function assertBackgroundTask(value: unknown, path: string): asserts value is PluginBackgroundTask {
   const task = requireRecord(value, path);
   requireStableId(task['id'], `${path}.id`);
@@ -323,6 +385,10 @@ export function assertPluginManifest(value: unknown): asserts value is PluginMan
     networkPermissions.add(normalized);
   });
   assertOptionalBoolean(permissions['extended_runtime'], 'permissions.extended_runtime');
+  assertOptionalBoolean(permissions['videoFeeds'], 'permissions.videoFeeds');
+  if (permissions['videoFeeds'] && manifest['type'] !== 'source') {
+    fail('Video feeds are available to sources only.', 'permissions.videoFeeds');
+  }
 
   const actionIds = new Set<string>();
   if (manifest['actions'] !== undefined) {
@@ -356,6 +422,8 @@ export function assertPluginManifest(value: unknown): asserts value is PluginMan
       configKeys.add(field.key);
     });
   }
+
+  assertTranslations(value as PluginManifest);
 
   if (manifest['subscriptions'] !== undefined) {
     if (!Array.isArray(manifest['subscriptions'])) fail('subscriptions must be an array.', 'subscriptions');

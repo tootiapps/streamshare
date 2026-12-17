@@ -38,6 +38,15 @@ test('accepts a complete manifest and preserves its identity', () => {
   assert.equal(isPluginManifest(manifest), true);
 });
 
+test('only sources can request viewer-approved video feeds', () => {
+  const permissions = {network: [], videoFeeds: true};
+  assert.equal(isPluginManifest(createManifest({type: 'source', permissions})), true);
+  assert.equal(isPluginManifest(createManifest({permissions})), false);
+  assert.equal(isPluginManifest(createManifest({
+    type: 'source', permissions: {...permissions, videoFeeds: 'true'},
+  })), false);
+});
+
 test('rejects malformed versions, paths and network permissions', () => {
   for (const manifest of [
     createManifest({version: 'latest'}),
@@ -170,4 +179,35 @@ test('registerPlugin fails clearly outside the addon runtime', () => {
   } finally {
     if (previous !== undefined) globalThis.registerPlugin = previous;
   }
+});
+
+test('translations reference declared fields, choices and action inputs without mutating defaults', () => {
+  const manifest = createManifest({
+    config: [{key:'size', label:'Size', type:'select', default:1, options:[{label:'Small', value:1}]}],
+    actions: [{id:'run', label:'Run', inputs:[{key:'query', label:'Query', type:'text'}]}],
+    translations: {
+      de: {description:'Katalog', config:{size:{label:'Größe',options:{1:'Klein'}}},
+        actions:{run:{label:'Start', inputs:{query:{label:'Suche'}}}}, messages:{items:'{count} Titel'}},
+      'de-AT': {messages:{items:'Titel · {count}'}},
+    },
+  });
+  const original = structuredClone(manifest);
+  assertPluginManifest(manifest);
+  assert.deepEqual(manifest, original);
+  for (const translations of [
+    null, {'en_US':{}}, {en:{}, EN:{}}, {en:{description:'  '}}, {en:{permissions:{}}},
+    {en:{config:{typo:{label:'X'}}}}, {en:{config:{size:{options:{2:'Large'}}}}},
+    {en:{actions:{missing:{}}}}, {en:{actions:{run:{inputs:{wrong:{label:'X'}}}}}},
+    {en:{messages:{a:'{count}'}},de:{messages:{a:'{total}'}}},
+  ]) assert.throws(() => assertPluginManifest({...manifest,translations}),
+    error => error instanceof PluginManifestValidationError && error.field.startsWith('translations'));
+});
+
+test('addon messages preserve literal values and fall back for older hosts', () => {
+  const {formatAddonMessage} = require('../dist/index.js');
+  const runtime = {messages:{hello:'{name} · Hallo {name}', bad:'{other}'}};
+  assert.equal(formatAddonMessage(runtime, 'hello', 'Hello {name}', {name:'$& {name}'}), '$& {name} · Hallo $& {name}');
+  for (const key of ['bad', 'unknown', 'constructor'])
+    assert.equal(formatAddonMessage(runtime, key, 'Hello {name}', {name:'Sam'}), 'Hello Sam');
+  assert.equal(formatAddonMessage(undefined, 'hello', 'Hello'), 'Hello');
 });

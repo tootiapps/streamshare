@@ -35,3 +35,11 @@ The HTTP capability returns text. It does not provide a public programmable
 browser session, page-JavaScript execution, interactive authentication, challenge
 solving or shared browser cookies. See [Adapt a remote
 catalog](./remote-source-addons.md) before integrating a server-rendered site.
+
+## Video RSS feeds
+
+Source addons can declare `"permissions": {"network": [], "videoFeeds": true}` to display personal video podcasts on compatible TVs. The viewer chooses feeds and approves their media hosts in the source settings. Keep any domains required for the addon's own requests in `network`.
+
+During interactive calls, use `api.runtime.videoFeeds ?? []`. Each feed has an `id`, a `title` and an `episodes` array. Episodes include an `id`, a `title`, an optional `addedAt` date and a `playback` reference. Use the IDs for catalog entries. When resolving a selection, find the episode in the current snapshot and return `{url: episode.playback}` unchanged. The TV resolves this reference locally. Never fetch it yourself, share it or store it as a permanent URL.
+
+The field can be absent on older hosts. Handle empty subscriptions and revoked access by removing unavailable episodes from the catalog.

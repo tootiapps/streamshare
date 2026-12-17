@@ -17,6 +17,7 @@ export interface CatalogSearch {
     year?: number;
     genreTmdbIds?: number[];
     season?: number;
+    includeSpecials?: boolean;
     episode?: number;
     sortBy?: SortOption;
     page: number;
@@ -315,18 +316,21 @@ async function exactTmdbResult(
 
     if (search.type === 'season') {
         const series = await api.get<TmdbSeriesDetails>(`/tv/${search.tmdbId}`);
+        // Older clients reject an entire page containing season zero. Opt in before pagination.
         const seasons = (series.seasons ?? []).filter((season) =>
-            search.season === undefined || season.season_number === search.season
+            (season.season_number > 0 || (season.season_number === 0 && (search.includeSpecials || search.season === 0))) &&
+            (search.season === undefined || season.season_number === search.season)
         );
         const window = localPage(seasons, search.page, search.limit);
         return response(window.items.map((season) => mapSeason(series, season)), search, window);
     }
 
     if (search.type === 'episode') {
-        if (search.season === undefined) return response([], search, { items: [], totalItems: 0, totalPages: 0 });
+        if (search.season === undefined || search.season < 0) return response([], search, { items: [], totalItems: 0, totalPages: 0 });
         const season = await api.get<TmdbSeasonDetails>(`/tv/${search.tmdbId}/season/${search.season}`);
         const episodes = (season.episodes ?? []).filter((episode) =>
-            search.episode === undefined || episode.episode_number === search.episode
+            episode.season_number === search.season && episode.episode_number > 0 &&
+                (search.episode === undefined || episode.episode_number === search.episode)
         );
         const window = localPage(episodes, search.page, search.limit);
         return response(

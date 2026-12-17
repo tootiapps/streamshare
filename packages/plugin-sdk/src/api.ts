@@ -37,7 +37,7 @@ export interface PluginRuntimeCapabilities {
   sourceCatalogQuery: boolean;
   /** Whether manifest-constrained HTTP requests are available. */
   http: boolean;
-  /** Whether interactive playlist and library APIs are available. */
+  /** Whether interactive playlist access is available. The viewer may limit access per playlist. */
   lists: boolean;
   /** Whether persistent background work is supported for this invocation. */
   backgroundTasks: boolean;
@@ -45,6 +45,20 @@ export interface PluginRuntimeCapabilities {
 
 /** Execution environment and feature availability for one addon invocation. */
 export interface PluginRuntime {
+  /** Interface language for this invocation, when supplied by the host. Independent of metadata and audio preferences. */
+  readonly language?: string;
+  /** Localized messages from this addon's manifest, when supported. Use {@link formatAddonMessage} with a fallback. */
+  readonly messages?: Readonly<Record<string, string>>;
+  /**
+   * Video RSS subscriptions approved for this source on this device. Optional on older hosts.
+   * The viewer controls subscriptions. Return the opaque playback value unchanged as the
+   * playback URL. Treat it as a reference, never as an address to request or share.
+   */
+  readonly videoFeeds?: ReadonlyArray<{
+    id: string;
+    title: string;
+    episodes: ReadonlyArray<{id: string; title: string; addedAt?: string; playback: string}>;
+  }>;
   /** Host platform for this invocation. */
   platform: PluginRuntimePlatform;
   /** Whether the invocation is attached to the interactive app or durable work. */
@@ -337,9 +351,9 @@ export interface IPluginAPI {
 
   /** Interactive playlist and library management capabilities. */
   lists: {
-    /** Returns playlists visible to the current user. */
+    /** Returns playlists available to this addon for the current user. */
     getAll(): Promise<PluginList[]>;
-    /** Returns one playlist and its items, or `null` when it does not exist. */
+    /** Returns a visible playlist and its items, or `null` if missing or hidden. An oversized result can reject the request. */
     getById(id: number): Promise<PluginListWithItems | null>;
     /** Creates a playlist when permitted by the current account and returns its numeric identifier. */
     create(name: string): Promise<number>;

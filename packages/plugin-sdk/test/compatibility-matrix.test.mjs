@@ -24,6 +24,7 @@ const sourceExampleManifest = readJson(path.join(repositoryRoot, 'packages/examp
 
 test('compatibility helpers accept supported hosts and reject unsupported hosts', () => {
   assert.equal(isPluginCompatibleWithApplication(exampleManifest, '3.13.0'), true);
+  assert.equal(isPluginCompatibleWithApplication(exampleManifest, '3.14.0'), true);
   assert.equal(isPluginCompatibleWithApplication(exampleManifest, '4.0.0'), false);
   assert.doesNotThrow(() => assertPluginCompatibleWithApplication(exampleManifest, '3.13.1'));
   assert.throws(

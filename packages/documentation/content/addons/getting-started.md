@@ -77,7 +77,7 @@ registerPlugin(new HelloAddon());
 ```json
 {
   "scripts": {
-    "validate": "streamshare-plugin-cli validate --app-version 3.13.1",
+    "validate": "streamshare-plugin-cli validate --app-version 3.14.0",
     "dev": "streamshare-plugin-cli dev",
     "build": "streamshare-plugin-cli build"
   }

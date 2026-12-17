@@ -18,6 +18,10 @@ The capability indicates that the API is available, not that every list operatio
 
 Methods remain present on `IPluginAPI` so an addon has one stable structural contract across runtimes. Calling a method whose capability is `false` can reject with an unavailable-feature error.
 
+## Addon language
+
+On supporting Android TV hosts, interactive and background invocations receive the interface language in `api.runtime.language` and the addon's translated messages in `api.runtime.messages`. Both properties are optional. See [Translations](./manifest.md#translations) for a compatible fallback and a progress message example.
+
 ## Current Android matrix
 
 | Capability | Interactive | Headless | Covers |

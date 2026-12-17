@@ -180,7 +180,7 @@ function isResult(value: unknown): value is StreamShareResult {
                 && (value['tmdb'] === undefined || hasValidTmdb(value['tmdb']));
         case 'episode':
             return hasValidLinks(value)
-                && Number.isInteger(value['season']) && Number(value['season']) > 0
+                && Number.isInteger(value['season']) && Number(value['season']) >= 0
                 && Number.isInteger(value['episode']) && Number(value['episode']) > 0
                 && (value['tmdb'] === undefined || hasValidTmdb(value['tmdb'], 'tvShow'));
         case 'series':
@@ -189,7 +189,7 @@ function isResult(value: unknown): value is StreamShareResult {
                 && (value['endpoint'] === undefined || hasValidEndpointReference(value['endpoint']));
         case 'season':
             return isNonEmptyString(value['title'])
-                && Number.isInteger(value['seasonNumber']) && Number(value['seasonNumber']) > 0
+                && Number.isInteger(value['seasonNumber']) && Number(value['seasonNumber']) >= 0
                 && hasValidTmdb(value['tmdb'], 'tvShow')
                 && (value['endpoint'] === undefined || hasValidEndpointReference(value['endpoint']));
         case 'folder':

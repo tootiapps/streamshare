@@ -9,7 +9,7 @@ export interface SystemEventContext<TData = unknown> {
   eventName: string;
   /** Unix timestamp in milliseconds recorded when the event was created. */
   timestamp: number;
-  /** Event-specific payload. Addons must validate fields before using them. */
+  /** Event-specific payload. Playback events require viewer permission on supported TVs and may omit the URL. Validate fields before use. */
   data?: TData;
 }
 
