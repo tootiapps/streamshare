@@ -5,9 +5,9 @@ description: Organize the personal lists exposed by the Collection source.
 
 # Media Library and lists
 
-The Media Library is the list manager behind the **Collection** source. Each list is displayed as a folder in **Media Hub > Explorer > Collection**, while its identified movies and series can also contribute to the corresponding unified sections.
+Your lists are folders under **Media Library > Sources > My collection** on Android TV and **Media Hub > Explorer > Collection** on mobile. Identified movies and series also appear in their respective sections when you select your collection.
 
-Open **Settings > Content > Media Library** to manage these lists.
+On Android TV, open **Settings > Sources and content > My lists**. On mobile, open **Settings > Content > Media Library**.
 
 ## Main List
 
@@ -34,18 +34,18 @@ Clearing a list keeps the list itself. Removing a list deletes both the list and
 
 ## Add content
 
-Lists can be populated in two supported ways:
+On Android TV, open [Add](./tv.md#add-content-on-android-tv) on the homepage.
 
-- share an individual playable address with StreamShare on a supported mobile device; it is added to Main List;
-- use an addon that works with the public list API to add one or more items to a list authorized for the current account.
+- Choose **A video** to save an individual video link. Playing it without saving leaves your list unchanged.
+- Choose **A playlist** to import an M3U or JSON file or enter a playlist address. Review the destination and number of videos before you confirm. This adds entries to the selected list.
 
-File and URL-based JSON list import, JSON export and source-URL synchronization are not part of the Media Library workflow. Addon developers can use the [list API guide](/addons/guides/lists) for maintained integrations.
+On mobile, share a playable address with StreamShare to add it to Main List. Compatible addons can also add items to lists you authorize. See [sharing with an extension](./settings.md#sharing-with-an-extension-on-android-tv) for TV permissions and the [list API guide](/addons/guides/lists) for developers.
 
 ## Refresh media information
 
 Choose the Media Library scan action to look for items whose movie, series or episode information has not been identified. Review the exclusions report for items that could not be matched or that you chose to exclude.
 
-On Android TV, open **Settings > Sources & Content > My lists** and select **Scan my collection with TMDB**. To scan one list, open its actions and select **Identify titles with TMDB**. Review the number of eligible links before starting. StreamShare searches TMDB for missing matches in accessible lists. It accepts a unique match for the title, media type and year. Titles with missing years or ambiguous results stay unidentified.
+On Android TV, open **Settings > Sources and content > My lists** and select **Match my library with TMDB**. To scan one list, open its actions and select **Identify with TMDB**. Review the number of eligible links before starting. StreamShare searches TMDB for missing matches in accessible lists. It accepts a unique match for the title, media type and year. Titles with missing years or ambiguous results stay unidentified.
 
 Choose **Stop** to interrupt the scan. Saved matches remain available, so the next scan can skip them. You can then [send identified titles to Trakt](./settings.md#trakt).
 

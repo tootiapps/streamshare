@@ -13,26 +13,22 @@ On Android TV, choose [**Add**](./tv.md#add-content-on-android-tv) to open a vid
 
 ## Homepage sections
 
-| Section | What it is for | Where to configure it |
-| --- | --- | --- |
-| **New episodes available** | Find new episodes from series you follow. | **Settings > Appearance > Home portal** |
-| **Continue my TV shows** | Resume series that have unfinished episodes. | **Settings > Appearance > Home portal** |
-| **History** | Reopen the media you played most recently. | **Settings > Appearance > Home portal** |
-| **Latest movies** | Browse recently released movies from compatible sources. | **Settings > Appearance > Home portal** |
-| **Latest TV shows** | Browse recently released series from compatible sources. | **Settings > Appearance > Home portal** |
-| **Popular movies** and **Popular TV shows** | Discover titles currently marked as popular. | **Settings > Appearance > Home portal** |
-| **Explore sources** | Open the root of a selected source and follow its own folders and categories. | Configure the source under **Settings > Content**, then select it in the Media Hub. |
-| **Favorites** | Reopen Media Hub pages and locations you saved. | Add or remove a favorite from the relevant Media Hub page. |
+| Section | What it is for |
+| --- | --- |
+| **Short films · Blender Studio** on Android TV | Watch short films online before connecting your first source. |
+| **New episodes available** | Find new episodes of series you follow. |
+| **Continue my TV shows** | Resume series that have unfinished episodes. |
+| **History** | Reopen recently played media. |
+| **Latest movies** and **Latest TV shows** | Browse recent releases from compatible sources. |
+| **Popular movies** and **Popular TV shows** | Discover popular titles from your sources. |
+| **Explore sources** | Browse folders and categories in a selected source. |
+| **Favorites** | Return to a saved title or section. |
 
 Selecting a media item opens its available playback choices. **See more** opens the corresponding Media Hub category, including the complete playback history from the History row.
 
 ## Choose what appears
 
-Open **Settings > Appearance > Home portal** to:
-
-- show or hide each group of homepage sections;
-- move sections up or down;
-- keep the most useful rows near the top on the current device.
+On Android TV, choose **Customize** on the homepage or open **Settings > Home and languages > Customize home**. On mobile, open **Settings > Appearance > Home portal**. Hide rows you rarely use and move your favorites towards the top. Hiding a row leaves the source available in the Media Hub.
 
 See [Appearance settings](./settings.md#appearance) for the complete list of controls.
 
@@ -40,7 +36,7 @@ See [Appearance settings](./settings.md#appearance) for the complete list of con
 
 Check the following in order:
 
-1. The relevant integration is configured and enabled under [Settings > Content](./settings.md#content).
+1. The source is enabled in [Settings](./settings.md#content). On Android TV, check **Sources and content** for lists and servers or **Addons** for extensions.
 2. The source is selected in the [Media Hub source picker](./media-hub.md#choose-your-sources).
 3. The source supports the media type or ordering used by that section.
 4. If only artwork or descriptions are missing, see [Media information and TMDB](./media-metadata.md).

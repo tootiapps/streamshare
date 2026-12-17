@@ -41,9 +41,9 @@ If the TV shows no number, check your network permissions and scan a fresh code.
 ## Find a feature
 
 - [Homepage](./homepage.md) provides shortcuts for resuming and discovering media.
-- [Remote control](./remote-control.md) controls another compatible playback target.
+- [Client mode](./settings.md#streamshare-tv-client) lets an authorized phone control playback on your TV.
 - [Media Hub](./media-hub.md) brings together the content sources selected on this TV.
-- [Settings](./settings.md) connects accounts, sources and playback devices.
+- [Settings](./settings.md) lets you manage accounts, backups, addons and playback preferences.
 
 When a screen contains more content than can be shown at once, keep moving in the desired direction to reveal it. The highlighted control indicates where the next action will apply.
 
@@ -53,21 +53,14 @@ Open **Search** in the [Media Hub](./media-hub.md). Select the microphone to dic
 
 ## Play on this TV
 
-Choose this TV as the playback target when opening a media source. Playback opens in the television presentation and can be minimized when you want to return to the application without ending the current session.
+Open a title and select a stream. On a new TV, [Quick Play](./settings.md#quick-play) starts playback when you press **OK**. Hold **OK** to review playback options or [open a compatible stream in another player](./media-hub.md#another-player-on-android-tv). When only this TV is available, there is no device to choose.
 
-Receiving playback from another StreamShare device can be enabled under **Settings > Playback & Cast > StreamShare TV Client**. The same section manages which controllers are authorized on the local network.
+While a video is playing in StreamShare, you can browse the library and return to the video by selecting its title in the side menu.
+
+## Receive playback from your phone
+
+Open **Settings > Playback and remote > StreamShare Client mode**. Enable receiving and [pair your phone](./settings.md#streamshare-tv-client). Use the [mobile remote](./remote-control.md) to control the video. To send a single link instead, use [the phone icon beside an address field](#enter-an-address-from-a-phone).
 
 ## Performance profile
 
-On television builds, open **Settings > Experience > Performance profile** to
-balance visual quality and interface responsiveness for the current TV:
-
-- **Recommended by the app** follows the default selected for the installed release.
-- **Automatic** adapts the profile to the TV's available resources.
-- **Standard** keeps the complete visual presentation.
-- **Lightweight** prioritizes responsiveness by reducing visual complexity and
-  display detail where appropriate.
-
-The selected preference is stored on the TV and does not affect mobile devices.
-StreamShare displays the profile that is currently active and asks for a restart
-when a change must be applied to the entire interface.
+Open **Settings > Performance and display**. Leave **Automatic** selected to adapt to your TV, or [choose a profile](./settings.md#performance-profile-on-tv) for more detail or smoother browsing. Changes take effect immediately.

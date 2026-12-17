@@ -59,9 +59,7 @@ This action leaves playback history and links private. It does not remove titles
 
 ### Backups
 
-On Android TV, select **Tutorial** to scan a link to the backup video. It shows an earlier version of the menus.
-
-Create and restore supported application data with Google Drive. Use backups before changing device or reinstalling the application.
+On Android TV, open **Settings > Backups** to save a file or use Google Drive. Back up your library before changing TVs or reinstalling the application.
 
 Open **Backups**, connect Google Drive if requested, then choose **Create a backup** and select the data to include. Keep the backup password safe. A protected backup cannot be restored without it. To restore data, choose an available backup, enter its password when required, and review the data to restore before confirming.
 
@@ -83,23 +81,23 @@ On the destination TV, leave enough free space for the library and a local safet
 
 #### Transfer extensions and services between TVs
 
-On the first TV, open **Backups** and select **Extensions**, **Repositories** and **Services** as needed. Leave other categories unchecked to transfer only these items. Unlock protected extensions before creating the backup if you want to include them. Set a password and save to Google Drive or export the protected local backup.
+On the first TV, open **Backups** and select **Addons**, **Repositories** and **StreamShare services** as needed. Leave other categories unchecked to transfer only these items. Unlock protected extensions before creating the backup if you want to include them. Set a password and save to Google Drive or export the protected local backup.
 
 On the second TV, open the backup from Google Drive or import the file. Enter the password and select the categories to restore. Existing entries and items awaiting review are kept.
 
-- In **Extensions > Sources to recover**, verify the included package and review its permissions. Install only packages from a TV you trust. Choose **Reuse my settings** to apply compatible saved values. Review your settings for sensitive information before sharing a backup. Catalogs are rebuilt on the second TV. Protected sources require the destination TV’s PIN.
-- In **Extensions > Repositories**, choose each restored address you want to check. The TV waits for you to request verification before contacting the publisher. Compare the fingerprint with the publisher’s, then choose **Add** to resume update checks. A different signing key or an older index is rejected.
-- In **Sources and content > Services**, verify each restored address. Sign in again if required. Service sessions, passwords and the parental PIN stay on the original TV.
+- In **Addons > Sources to restore**, verify the included package and review its permissions. Install only packages from a TV you trust. Choose **Reuse my settings** to apply compatible saved values. Review your settings for sensitive information before sharing a backup. Catalogs are rebuilt on the second TV. Protected sources require the destination TV’s PIN.
+- In **Addons > Repositories**, choose each restored address you want to check. The TV waits for you to request verification before contacting the publisher. Compare the fingerprint with the publisher’s, then choose **Add** to resume update checks. A different signing key or an older index is rejected.
+- In **Sources and content > StreamShare services**, verify each restored address. Sign in again if required. Service sessions, passwords and the parental PIN stay on the original TV.
 
 Disabled entries remain disabled. A new transfer includes only installed extensions, approved repositories and verified services. Choose both extensions and repositories to retain the link to the original publisher.
 
 #### Restore older backups
 
-On TV, older Google Drive backups may also offer **Settings**, **Extensions** and **Services**. Select each category you want to recover. You can leave your library and accounts unchecked to keep them unchanged.
+On TV, older Google Drive backups may also offer **Settings**, **Addons** and **StreamShare services**. Select each category you want to recover. You can leave your library and accounts unchecked to keep them unchanged.
 
 - **Settings** applies the saved language, local quick play, release news and home row preferences when available. Android TV backups can also restore audio and subtitle languages, autoplay for the next episode and the performance profile. It leaves the parental PIN unchanged. Before replacing settings, StreamShare saves the previous values in a local safety copy on the TV.
-- **Extensions** lists missing sources for review in **Extensions**. Download the package from the displayed site or provide a compatible ZIP. Review permissions before installing. Choose **Reuse my settings** only if you trust the source. Cached catalogs are not restored. If a replacement source is offered for an older automation, provide its ZIP and review its permissions. It starts disabled and maintains its own catalog independently of your lists.
-- **Services** adds missing service addresses for review in **Sources and content > Services**. Verify the address and sign in again if required. Saved service credentials are not transferred.
+- **Addons** lists missing sources for review in **Addons**. Download the package from the displayed site or provide a compatible ZIP. Review permissions before installing. Choose **Reuse my settings** only if you trust the source. Cached catalogs are not restored. If a replacement source is offered for an older automation, provide its ZIP and review its permissions. It starts disabled and maintains its own catalog independently of your lists.
+- **StreamShare services** adds missing service addresses for review in **Sources and content > StreamShare services**. Verify the address and sign in again if required. Saved service credentials are not transferred.
 
 Existing sources and services keep their current settings. Disabled entries stay disabled after recovery.
 
@@ -107,7 +105,7 @@ Existing sources and services keep their current settings. Disabled entries stay
 
 Choose how often StreamShare refreshes information for active series, or start an update manually. Use this when followed series are missing newly available episode information.
 
-On Android TV, open **Home and languages** to choose the language for new metadata independently of the interface. Select **Never** to disable automatic checks, or select an interval from 1 to 30 days. **Update now** also works when scheduled checks are off. Updates require configured TMDB access and cover series you have started.
+On Android TV, open **Home and languages** to choose the language for new metadata independently of the interface. Select **Never** to disable automatic checks, or select an interval from 1 to 30 days. Under **TMDB series updates**, **Refresh now** works even when scheduled checks are off. Updates cover series you have started. The TV includes TMDB access and accepts an optional personal key under **TMDB posters and details**.
 
 ## Content
 
@@ -119,8 +117,8 @@ On the first launch after an update, leave the TV on while the library is conver
 
 If StreamShare finds sources from a previous installation on the same TV, it shows a summary on first launch. You can close the summary and finish later in Settings.
 
-- In **Extensions**, choose **Sources to recover** and review each source and its permissions. Select **Reuse my settings** only if you trust the source with the values you saved. Otherwise the source uses its defaults. If the original files are missing or incompatible, choose a compatible ZIP from the same publisher. Check the version and permissions before restoring. Unlock protected sources first.
-- In **Sources and content > Services**, check the imported address before selecting **Verify**. Confirm the service and sign in again if required. The service receives no searches before confirmation.
+- In **Addons**, choose **Sources to restore** and review each source and its permissions. Select **Reuse my settings** only if you trust the source with the values you saved. Otherwise the source uses its defaults. If the original files are missing or incompatible, choose a compatible ZIP from the same publisher. Check the version and permissions before restoring. Unlock protected sources first.
+- In **Sources and content > StreamShare services**, check the imported address before selecting **Verify**. Confirm the service and sign in again if required. The service receives no searches before confirmation.
 
 Sources previously connected to a development server require a compatible ZIP from the same author. Select **Choose ZIP** beside the source, review the requested permissions and enable it when ready. The TV does not reconnect to the development server.
 
@@ -128,7 +126,7 @@ Previously disabled sources and services stay disabled. You can enable them afte
 
 ### Media Library
 
-Create and manage the lists exposed by the Collection source. Open **Media Library** to add a list when your account permits it, review its items, rename or clear it, and refresh its media information. See [Media Library and lists](./media-library.md) for the role of Main List and the available workflows.
+On Android TV, open **Sources and content > My lists**. On mobile, open **Content > Media Library** to add a list when your account permits it, review its items, rename or clear it, and refresh its media information. See [Media Library and lists](./media-library.md) for the role of Main List and the available workflows.
 
 ### Services
 
@@ -162,7 +160,7 @@ After configuring a source, select it from the [Media Hub source picker](./media
 
 On Android TV, choose your interface language in **Home and languages**. Addons with a matching translation use it for settings, actions and new messages. If a translation is missing, the original wording remains. Changing the language keeps your saved choices.
 
-An addon can declare that its content is intended for adults. On Android TV versions that require a PIN during installation, enter and confirm a four-to-eight-digit code before approving the first adult addon. If you already have a PIN, unlock the session with that code. Leaving the app locks the session. Use **Settings > Extensions > Show protected extensions** to unlock it again. Remove all adult addons before disabling the PIN.
+An addon can declare that its content is intended for adults. Android TV requires a parental PIN before installing the first adult addon. Enter and confirm a four-to-eight-digit code when prompted. If you already have a PIN, unlock the session with that code. Leaving the app locks the session. Use **Settings > Addons > Show protected addons** to unlock it again. Remove all adult addons before disabling the PIN.
 
 On versions that offer optional protection, choose whether to set a PIN when enabling an adult addon for the first time.
 
@@ -170,7 +168,7 @@ When parental control is enabled and locked, adult addons and adult-only content
 
 ## Playback and Cast
 
-Use this section to choose where media plays and how StreamShare starts playback.
+On Android TV, open **Playback and remote** for playback preferences and Client mode. On mobile, open **Playback & Cast** to configure other screens.
 
 ### Audio and subtitles on Android TV
 
@@ -188,11 +186,11 @@ Start pairing from your phone with StreamShare open on the TV. Check the device 
 
 ### Devices
 
-Add and configure Kodi devices. Enter the address and connection information used by that Kodi installation, then save it. The saved device becomes available during playback selection and in the [Remote control](./remote-control.md). See [Configure Kodi](./remote-control.md#configure-kodi) for the settings required on Kodi itself.
+On mobile, open **Playback & Cast > Devices** to add and configure Kodi devices. Enter the address and connection information used by that Kodi installation, then save it. The saved device becomes available during playback selection and in the [Remote control](./remote-control.md). See [Configure Kodi](./remote-control.md#configure-kodi) for the settings required on Kodi itself.
 
 ### Default player
 
-Choose the playback target StreamShare should propose by default. Select the device you use most often to reduce repeated choices.
+Choose the playback target StreamShare should propose by default. On Android TV, **Default device** appears under **Playback and remote** when there are multiple choices or a saved device is unavailable.
 
 ### Quick Play
 
@@ -217,29 +215,20 @@ Use this section for application-wide behavior:
 
 On Android TV, open **Settings > Performance and display**. Select **Automatic** to adapt to your TV, **Standard** for full visual detail or **Lightweight** to reduce image size and transitions. Changes take effect immediately. In automatic mode the TV may keep detailed images and preload fewer titles.
 
-On versions with **Settings > Experience > Performance profile**, these choices are available:
-
-- **Recommended by the app** uses the profile selected for the installed release.
-- **Automatic** adapts to the TV's available resources.
-- **Standard** keeps the complete visual presentation.
-- **Lightweight** reduces visual complexity to prioritize responsiveness.
-
-StreamShare indicates when a restart is required to apply the change throughout the TV application.
-
 ## Extensions
 
 This section separates everyday extension management from developer tools:
 
 - **Installed** lists extensions already available and opens their configuration or actions.
-- **Add** installs an extension from a supported source.
+- On Android TV, choose **Add** on the homepage, then **An addon**, to browse a repository or install a ZIP file.
 - **Repositories** on Android TV lets you browse the official catalog, add other publishers and check for updates.
-- **Developer mode** loads and tests an addon during development. See [Addon development mode](/addons/guides/development-mode) for the technical workflow.
+- On versions that include development tools, **Developer mode** loads and tests an addon during development. See [Addon development mode](/addons/guides/development-mode) for the technical workflow.
 
 ### Browse the official repository on Android TV
 
 Open **Settings > Addons > Repositories** and select **StreamShare · Official repository** with the verified icon. It is included on the TV. Choose **Open Cinema** for short films from Blender Studio or **Video Podcasts** for video shows and your own RSS feeds. Select an addon to see its permissions. Installation starts only after you confirm.
 
-You can browse the included catalog offline. The TV needs internet access to refresh it, load shows and play online videos. The official repository is available after a fresh installation and does not need to be added to a backup. Addons you choose to install can be included under **Extensions** in a backup.
+You can browse the included catalog offline. The TV needs internet access to refresh it, load shows and play online videos. The official repository is available after a fresh installation and does not need to be added to a backup. Addons you choose to install can be included under **Addons** in a backup.
 
 ### Add a repository on Android TV
 
@@ -261,13 +250,13 @@ Linking preserves the installed version, catalog, settings and permissions. You 
 
 ### Custom video podcasts on Android TV
 
-Open **Extensions > Installed**, choose a compatible source and select **Configure > Custom RSS feeds**. Enter the public HTTPS address of a video RSS feed. **Verify** contacts the feed provider. Check the show title and the domains that host its videos before confirming. The extension receives episode details and playback references. The TV keeps the feed and video addresses private from the extension.
+Open **Addons > Installed**, choose a compatible source and select **Configure > Custom RSS feeds**. Enter the public HTTPS address of a video RSS feed. **Verify** contacts the feed provider. Check the show title and the domains that host its videos before confirming. The extension receives episode details and playback references. The TV keeps the feed and video addresses private from the extension.
 
 You can add up to six feeds per source, with up to 50 episodes each. Choose feeds with direct HTTPS video files in MP4, M4V or WebM format. Redirects to another domain are blocked. You can refresh or remove a feed here. Review changes to video domains before accepting them. After updating, reinstalling or restoring an extension, add your feeds again.
 
 ### Sharing with an extension on Android TV
 
-Open **Extensions > Installed > Permissions** for an active extension. Sharing starts off. For each playlist, **Read** shares its titles and links. **Modify** also allows adding and removing videos, including clearing the list. Choose **None** to revoke access. Creating new lists has its own switch where available. Only share lists with extensions you trust.
+Open **Addons > Installed > Permissions** for an active extension. Sharing starts off. For each playlist, **Read** shares its titles and links. **Modify** also allows adding and removing videos, including clearing the list. Choose **None** to revoke access. Creating new lists has its own switch where available. Only share lists with extensions you trust.
 
 Extensions that request playback events have a separate switch. Events can include the title, media identifiers and playback progress. Playback URLs and protected media are excluded. Protected extensions cannot request these additional permissions. Refresh a catalog to get new titles without changing your sharing choices. Updating or reinstalling the extension resets sharing. Review the requested domains before accepting an update, then grant access again only where needed. Restoring lists also requires a fresh review of list access.
 
@@ -287,7 +276,7 @@ These choices change the organization of the current device; they do not enable 
 
 ## Support
 
-On Android TV, scan the help code with a phone to open the guide. Choose **Report an issue** for the issue tracker. Review the startup timings and app and Android versions shown on screen before saving a diagnostic file. The file also includes counts of Premium page visits and actions, grouped by where you opened the page. These counts exclude titles, searches and account details. Saving creates a local file only. You choose whether to attach it to a report. If the TV has no file picker, you can copy the displayed values manually.
+On Android TV, open **Diagnostics and help** and scan the help code with a phone to open the guide. Choose **Report an issue** for the issue tracker. Review the startup timings and app and Android versions shown on screen before saving a diagnostic file. The file also includes counts of Premium page visits and actions, grouped by where you opened the page. These counts exclude titles, searches and account details. Saving creates a local file only. You choose whether to attach it to a report. If the TV has no file picker, you can copy the displayed values manually.
 
 To reload artwork, choose **Clear image cache** and confirm. This keeps your library and playback history.
 
@@ -297,11 +286,11 @@ Open **Documentation** to consult the maintained StreamShare guides on the docum
 
 ### Cache
 
-View and clear cached media information. Clearing a cache can help refresh stale artwork or descriptions, but the information may need to be downloaded again.
+On TV, use [Diagnostics and help](#support) to reload images. On mobile, view and clear cached media information under **System > Cache**. Clearing a cache can help refresh stale artwork or descriptions, but the information may need to be downloaded again.
 
 ### System logs
 
-Enable logs when diagnosing a problem, reproduce it, then export the logs for support. Clear them when they are no longer needed.
+On mobile, enable logs when diagnosing a problem, reproduce it, then export the logs for support. Clear them when they are no longer needed.
 
 ### Information
 

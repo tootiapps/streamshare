@@ -14,20 +14,21 @@ The Media Hub provides one place to browse media from your collection, connected
 | **Movies** | Movies supplied by the selected compatible sources. |
 | **Series** | Series, seasons and episodes supplied by the selected compatible sources. |
 | **Others** | Videos that do not belong to the movie or series categories. |
-| **Explorer** | The folders and categories defined by each selected source. |
+| **Sources** on TV or **Explorer** on mobile | The folders and categories defined by each selected source. |
 | **History** | Media previously started or marked as watched, with a local title search. |
+| **Bookmarks** on TV | Reopen a saved title, link or section. |
 
-Use **Explorer** when you want to follow a source's own organization. Use Movies, Series or Others when you want a unified view across several sources.
+Use **Sources** on Android TV or **Explorer** on mobile when you want to follow a source's own organization. Use Movies, Series or Others when you want a unified view across several sources.
 
 ## Choose your sources
 
-Open the source picker in the Media Hub toolbar and select the integrations that should contribute to browsing and search.
+On Android TV, open **Media Library > Movies > Filters**. Choose the sources in the **Sources** column, then select **Search**. The **Sources** tab in the library lets you browse a provider directly. On mobile, use the source picker in the Media Hub toolbar.
 
-- The same selection applies to Movies, Series, Others and Explorer.
+- The same selection applies to Movies, Series, Others and the source browser.
 - The selection is kept on the current device.
 - The free plan lets you select up to two external sources at once, such as a media server and a source extension. Your [personal collection](./media-library.md) and local or USB files do not count toward this limit.
 - To use a different external source, deselect one and select its replacement. If you try to add a third, your current selection stays in place. You can also explore [Premium](./settings.md) to use all your external sources together.
-- A configured integration remains manageable under [Settings > Content](./settings.md#content) even when it is not selected in the Media Hub.
+- A configured integration remains manageable under [Settings](./settings.md#content) even when it is not selected in the Media Hub.
 
 The source picker controls which sources are consulted; it does not remove or reconfigure them.
 
@@ -39,7 +40,7 @@ Open the search control in Movies, Series or Others to enter a keyword. Genre an
 
 On Android TV, choose **Voice input** to dictate a title. Allow microphone access when prompted, then speak in the language selected for the interface under **Settings > Home and languages**. Review the title and select **Search**. Press Back to cancel listening. You can still type if microphone access is denied or voice input is unavailable.
 
-Explorer keeps the navigation and ordering provided by the current source, so global search and filters are not shown there. History provides its own search over saved media titles.
+Explorer keeps the navigation and ordering provided by the current source, so global search and filters are not shown there. History provides its own search over saved media titles. On Android TV, select **Display mode** to switch between **Immersive**, a grid and a list. Grids and lists can scroll vertically or horizontally.
 
 If a control is absent, the current source selection or section does not offer that operation consistently. You can change the selected sources or use Explorer to access a source's own browsing options.
 
@@ -67,7 +68,9 @@ The option appears when a compatible player is available. Use the built-in playe
 
 ## Configure content integrations
 
-The Media Hub consumes integrations configured elsewhere:
+On Android TV, choose [Add](./tv.md#add-content-on-android-tv) on the homepage. Manage lists and servers under **Settings > Sources and content** and installed extensions under **Settings > Addons**.
+
+On mobile, use these settings.
 
 - **Settings > Content > Media Library** manages local playlists and their media information.
 - **Settings > Content > Services** connects compatible remote services.

@@ -5,12 +5,12 @@ description: Select and control a playback target from the StreamShare remote sc
 
 # Remote control
 
-Remote control lets you manage playback on another compatible screen without returning to that device. Use it after selecting a Kodi device, a Chromecast session or a StreamShare receiver.
+On a phone or tablet, **Remote control** lets you manage playback on another compatible screen. Use it after selecting a Kodi device, a Chromecast session or a StreamShare receiver.
 
 ## Prepare a playback target
 
 - For a Kodi device, complete the [Kodi setup](#configure-kodi), then open **Settings > Playback & Cast > Devices** and add it.
-- For a StreamShare receiver, make the receiver available on the same local network and authorize the controller when requested. See [Desktop clients](../clients/index.md) for Windows, macOS and Linux receivers.
+- For a StreamShare receiver, make the receiver available on the same local network and authorize the controller when requested. For Android TV, [enable StreamShare Client mode and pair your phone](./settings.md#streamshare-tv-client). See [Desktop clients](../clients/index.md) for Windows, macOS and Linux receivers.
 - Chromecast targets are offered when a compatible receiver is available to the device running StreamShare.
 
 ## Configure Kodi
