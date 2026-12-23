@@ -215,6 +215,7 @@ function start(ticket) {
   tab.textContent = t.tab;
 
   let permission;
+  const iPhone = /\biPhone\b/i.test(navigator.userAgent);
   let packet;
   let code;
   let active;
@@ -253,7 +254,7 @@ function start(ticket) {
 
   function updatePermission() {
     const state = permission?.state;
-    const notice = state === 'denied' ? t.denied : state === 'granted' ? '' : t.prompt;
+    const notice = state === 'denied' ? t.denied : state === 'granted' || (iPhone && !permission) ? '' : t.prompt;
     byId('privacy').textContent = notice ? notice + ' ' + t.privacy : t.privacy;
     if (finished || active || !packet || !output.hidden) return;
     statusLine.textContent = !permission ? t.fallback : state === 'denied' ? t.denied : t.unconfirmed;
@@ -264,10 +265,10 @@ function start(ticket) {
   }
 
   updatePermission();
-  localPermission().then(result => {
-    if (finished || !result) return;
+  const permissionCheck = localPermission().then(result => {
+    if (finished) return;
     permission = result;
-    permission.onchange = updatePermission;
+    if (permission) permission.onchange = updatePermission;
     updatePermission();
   });
 
@@ -330,7 +331,7 @@ function start(ticket) {
     hideActions();
     output.textContent = code;
     output.hidden = false;
-    statusLine.textContent = t.verify + ' ' + t.check;
+    statusLine.textContent = t.check + ' ' + t.verify;
     tab.hidden = newTab;
     try { sendForm(ticket.endpoint, packet, newTab); }
     catch { statusLine.textContent = t.unconfirmed; retry.hidden = false; }
@@ -354,6 +355,7 @@ function start(ticket) {
     code = String(100000 + crypto.getRandomValues(new Uint32Array(1))[0] % 900000);
     try {
       const sealed = await seal(ticket, address, code);
+      if (iPhone) await permissionCheck;
       if (finished) return;
       packet = sealed;
     } catch {
@@ -361,6 +363,9 @@ function start(ticket) {
     } finally { input.value = ''; }
     form.hidden = true;
     byId('title').textContent = new URL(address).hostname;
+    // On iPhone, avoid a blocked fetch when local-network permissions are
+    // unsupported. An explicit permission state always takes precedence.
+    if (iPhone && !permission) return tryForm(false);
     await transmit(firstPermission);
   };
 }
