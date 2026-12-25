@@ -17,6 +17,9 @@ export interface NetworkPermissions {
    * Values are hosts only: do not include a scheme, port or path.
    */
   network: string[];
+  /** Source only. Let the viewer approve individual public video RSS feeds in the host.
+   * This exposes episode metadata via PluginRuntime.videoFeeds without adding hosts to network. */
+  videoFeeds?: boolean;
   /** Extends the interactive runtime TTL for explicitly long foreground actions. */
   extended_runtime?: boolean;
 }
@@ -108,6 +111,36 @@ export interface PluginAction {
   inputs?: ActionInput[];
 }
 
+/** Display text for a configuration field or action input in one language. */
+export interface PluginFieldTranslation {
+  /** Overrides the field label without changing its key. */
+  label?: string;
+  /** Labels indexed by the string representation of each declared select value. */
+  options?: Record<string, string>;
+}
+
+/** Display text for one declared action in one language. */
+export interface PluginActionTranslation {
+  /** Short action label. */
+  label?: string;
+  /** Explanation of the action. */
+  description?: string;
+  /** Input translations indexed by input key. */
+  inputs?: Record<string, PluginFieldTranslation>;
+}
+
+/** Optional text overrides for one interface language. Missing entries retain their defaults. */
+export interface PluginTranslation {
+  /** Localized description shown during review and in the installed list. */
+  description?: string;
+  /** Field translations indexed by configuration key. */
+  config?: Record<string, PluginFieldTranslation>;
+  /** Action translations indexed by action ID. */
+  actions?: Record<string, PluginActionTranslation>;
+  /** Plain text for addon code. Use `{name}` placeholders with {@link formatAddonMessage}. */
+  messages?: Record<string, string>;
+}
+
 /**
  * Public manifest bundled with every StreamShare addon.
  *
@@ -148,6 +181,13 @@ export interface PluginManifest {
    * parental controls. Defaults to `false` when omitted.
    */
   adult?: boolean;
+  /**
+   * Optional translations indexed by language (for example de) or language and region
+   * (for example en-GB). Supporting hosts resolve each entry independently, trying
+   * the requested locale, then the base language, then the original text.
+   * Keep the original labels for hosts without translation support.
+   */
+  translations?: Record<string, PluginTranslation>;
   /** Capabilities that require review during installation or update. */
   permissions: NetworkPermissions;
   /** Android-only persistent work. Unsupported platforms keep using interactive events. */

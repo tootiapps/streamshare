@@ -5,24 +5,27 @@ description: Find the StreamShare feature you want to use on mobile or TV.
 
 # StreamShare application
 
-The application documentation follows the same four main areas as StreamShare.
-Start with the screen you are using:
+StreamShare 4 requires Android 8.0 or later on phones, tablets and Android TV. On a new TV, [start with the welcome screen](./tv.md#set-up-your-library).
 
-- [Homepage](./homepage.md) — resume watching and discover content from your sources.
-- [Remote control](./remote-control.md) — choose a playback target and control it from StreamShare.
-- [Media Hub](./media-hub.md) — browse, search and play media from your selected sources.
-- [Settings](./settings.md) — connect accounts, configure content sources and adapt the experience.
+## Updating from StreamShare 3
 
-## A typical first setup
+Update the installed app on the same device. Keep your existing installation and its data until you have checked your library, favorites and viewing progress. A large library may take a few minutes to appear the first time you open it.
 
-1. Open [Settings](./settings.md#content) and configure the content sources you want to use.
-2. Open the [Media Hub](./media-hub.md#choose-your-sources) and select the sources included in unified browsing and search.
-3. Use the [Homepage](./homepage.md) for shortcuts and recommendations, or open a Media Hub category for a broader search.
-4. If you want to play on another screen, configure a target in [Playback & Cast settings](./settings.md#playback-and-cast), then select it from the source picker or [Remote control](./remote-control.md).
+- On [Android TV](./settings.md#recover-sources-after-a-tv-update), open **Settings > Addons > Sources to restore**. Check the publisher and permissions before reinstalling.
+- On [phones and tablets](./settings.md#restore-on-phones-and-tablets), check **Menu > Extensions** and review recovered Kodi devices in **Devices and remote control**. Sign in again where requested.
+- If an extension only supports StreamShare 3, ask its publisher for a [compatible update](./settings.md#update-an-extension-on-android). A ZIP and a repository use different update paths.
+- If a title has no playable stream, check whether you need to [replace an older HTTP link](./media-library.md#older-http-links). Keep your history while you check.
+
+To [restore on another device](./settings.md#restore-on-a-different-device), use a trusted backup file or the same Google Drive account. Keep the original backup and its password until you have checked the restored data. [Restore Premium](./settings.md#subscription) separately using the account you used for the purchase.
+
+## Set up your library
+
+1. Try a short film from **Open Cinema** on Home, or choose [Add on TV](./tv.md#add-content-on-android-tv) or [Add on mobile](./mobile.md#add-content-on-android) to bring your own videos.
+2. In [Library](./media-hub.md#choose-your-sources), choose which sources to search together. Open **Sources** to browse a single catalog.
+3. For live channels, open [Live TV](./media-library.md#live-tv-on-android) and add a TV source. Use [My lists](./media-library.md) for playlists of individual videos.
+4. [Customize Home](./homepage.md#choose-what-appears) to put your favorite rows first. To watch on another screen, open [Devices and remote control](./remote-control.md) on your phone or tablet.
 
 ## Device-specific guidance
-
-The same features are adapted to each type of device:
 
 - [Mobile application](./mobile.md) for touch navigation and portable control.
 - [TV application](./tv.md) for directional navigation and viewing at a distance.

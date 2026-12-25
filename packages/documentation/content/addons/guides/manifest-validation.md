@@ -41,7 +41,8 @@ The validator checks the public manifest contract, including:
 - declared permissions and network permission patterns;
 - action inputs, configuration defaults and select choices;
 - unique action, configuration, subscription and background-task identifiers;
-- background-task references to declared actions.
+- background-task references to declared actions
+- [translation](../concepts/manifest.md#translations) language tags, nonempty text, references to declared fields and actions, and matching placeholder names across languages.
 
 Filesystem concerns remain the responsibility of the package reader. For example, the CLI also verifies that the declared icon exists and respects its size limit.
 

@@ -116,7 +116,7 @@ export interface StreamShareResultMovie extends StreamShareMediaResult {
 export interface StreamShareResultEpisode extends StreamShareMediaResult {
     /** Episode discriminator. */
     type: 'episode';
-    /** One-based season number. */
+    /** Non-negative season number. Zero identifies specials. */
     season: number;
     /** One-based episode number within the season. */
     episode: number;
@@ -146,7 +146,7 @@ export interface StreamShareResultSeason extends StreamShareResultBase {
     type: 'season';
     /** Required season title. */
     title: string;
-    /** One-based season number. */
+    /** Non-negative season number. Zero identifies specials. */
     seasonNumber: number;
     /** TMDB reference to the parent series. */
     tmdb: StreamShareTmdbReference & { type: 'tvShow' };

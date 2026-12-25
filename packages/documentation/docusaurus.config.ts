@@ -15,8 +15,6 @@ const config: Config = {
   tagline: 'Public product and developer documentation for StreamShare',
   favicon: 'img/favicon.svg',
 
-  // No deployment command is configured. This URL only defines future canonical
-  // links in the locally generated static output.
   url: 'https://docs.tootiapps.com',
   baseUrl: '/',
   trailingSlash: false,
@@ -55,6 +53,11 @@ const config: Config = {
   ],
 
   plugins: [
+    // Keep the private workspace name out of the browser's chunk loader.
+    () => ({
+      name: 'streamshare-docs',
+      configureWebpack: () => ({ output: { uniqueName: 'streamshare-docs' } }),
+    }),
     [
       '@docusaurus/plugin-content-docs',
       {
@@ -103,6 +106,12 @@ const config: Config = {
     },
     navbar: {
       title: 'StreamShare Docs',
+      logo: {
+        alt: '',
+        src: 'img/favicon.svg',
+        width: 26,
+        height: 32,
+      },
       hideOnScroll: true,
       items: [
         {

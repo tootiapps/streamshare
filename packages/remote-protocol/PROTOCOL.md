@@ -49,9 +49,37 @@ Optional `metadata.customData` values are sender-owned and opaque. A receiver
 must preserve and return them unchanged in `playback.state` while that media
 session remains active; it must neither interpret nor advertise them.
 
+A receiver can include `sessionScope: "media"` to confirm that `sessionId`
+and `metadata` refer to the current media, including playback started directly
+on the receiver. Generate a fresh opaque ID for every load, even for the same
+title. Keep it through pause, seek, track changes and controller reconnection.
+Once stopped, clear the session and its metadata. Never carry sender data
+over to a local selection. Local display fields can be omitted for privacy.
+Do not derive the ID from a playback URL or expose local credentials.
+
+Older receivers may omit this field. Controllers should avoid attributing
+progress or artwork to a previous item when the current identity is uncertain.
+
 Optional display metadata includes `title`, `subtitle`, `releaseYear`,
 `overview`, `artworkUrl`, and `contentType`. Receivers may adapt their layout to
 the available screen space, but must preserve these values in playback state.
+
+### Local subtitles
+
+For a locally shared video, `playback.load` may include an array in
+`metadata.localSubtitles`. Omit it when there are no external tracks. Each
+entry has a temporary `path` and optional `language`, `name`, `default` and
+`forced` fields. The two flags are booleans. Android TV accepts paths of the
+form `/captions/<uuid>.srt` with a lowercase UUID and the extensions `.srt`,
+`.vtt`, `.ass` or `.ssa`.
+
+Use only the current local video relay's scheme, host and port. Ignore invalid
+paths and unsupported tracks. Never append the video query string, forward
+these paths to a different host or include them in `playback.state`. Discard
+them when the session ends. Receivers without this feature can play the video
+without the external tracks.
+
+### Track selection
 
 Receivers may expose audio, video/quality, and subtitle choices in the optional
 `tracks` playback-state member. `playback.selectTrack` uses the receiver-owned

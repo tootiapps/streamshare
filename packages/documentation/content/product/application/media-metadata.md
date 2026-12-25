@@ -33,17 +33,16 @@ StreamShare keeps recently used media information so pages can appear more
 quickly. Details that are missing or out of date can be refreshed in the
 background and may appear shortly afterwards.
 
-For followed series, use **Settings > Accounts & Synchronization > TMDB
-synchronization** to choose the refresh frequency or start an update manually.
+On Android TV, open **Settings > Home and languages > TMDB series updates** to set a schedule or choose **Refresh now**. Under **TMDB language**, choose a language for descriptions separately from the interface language. TMDB access is included. Adding your own key is optional.
 
-To force StreamShare to retrieve selected information again, open **Settings >
-System > Cache** and clear the relevant media-information category. The next
-visit can take longer while the information and artwork are retrieved again.
+If artwork is out of date on TV, open **Settings > Diagnostics and help > Image cache** and choose **Clear image cache**. This reloads posters when you next view them. It keeps your lists and playback history.
+
+On mobile, open **Settings > Accounts & Synchronization > TMDB synchronization** to update followed series. Under **Settings > System > Cache**, you can clear a specific category of media information.
 
 ## If information is missing or incorrect
 
-1. Confirm that the content source is still available under [Settings > Content](./settings.md#content).
-2. Refresh TMDB information for followed series, or clear only the relevant cache category.
+1. Confirm that the content source is still available under [Settings](./settings.md#content).
+2. Refresh TMDB information for followed series, or reload the artwork if only images are affected.
 3. Reopen the media item after the refresh completes.
 4. If the wrong title keeps returning, report the affected title, year and source so its match can be checked.
 

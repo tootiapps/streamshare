@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "fallback": "other",
+  "legacy": { "movies-series": ["movies", "series"] },
+  "categories": {
+    "movies": {"en":"Movies","fr":"Films","de":"Filme","es":"Películas","it":"Film","pt":"Filmes","ru":"Фильмы"},
+    "series": {"en":"Series","fr":"Séries","de":"Serien","es":"Series","it":"Serie TV","pt":"Séries","ru":"Сериалы"},
+    "anime": {"en":"Animation and anime","fr":"Animation et animés","de":"Animation und Anime","es":"Animación y anime","it":"Animazione e anime","pt":"Animação e anime","ru":"Мультфильмы и аниме"},
+    "documentaries": {"en":"Documentaries","fr":"Documentaires","de":"Dokumentationen","es":"Documentales","it":"Documentari","pt":"Documentários","ru":"Документальные фильмы"},
+    "live": {"en":"Live TV","fr":"TV en direct","de":"Live-TV","es":"TV en directo","it":"TV in diretta","pt":"TV em direto","ru":"Прямой эфир"},
+    "sports": {"en":"Sports","fr":"Sport","de":"Sport","es":"Deportes","it":"Sport","pt":"Desporto","ru":"Спорт"},
+    "podcasts": {"en":"Podcasts","fr":"Podcasts","de":"Podcasts","es":"Pódcasts","it":"Podcast","pt":"Podcasts","ru":"Подкасты"},
+    "music": {"en":"Music","fr":"Musique","de":"Musik","es":"Música","it":"Musica","pt":"Música","ru":"Музыка"},
+    "education": {"en":"Education","fr":"Éducation","de":"Bildung","es":"Educación","it":"Istruzione","pt":"Educação","ru":"Образование"},
+    "kids": {"en":"Kids","fr":"Jeunesse","de":"Kinder","es":"Infantil","it":"Bambini","pt":"Infantil","ru":"Детям"},
+    "tools": {"en":"Tools","fr":"Outils","de":"Werkzeuge","es":"Herramientas","it":"Strumenti","pt":"Ferramentas","ru":"Инструменты"},
+    "other": {"en":"Other","fr":"Autres","de":"Sonstiges","es":"Otros","it":"Altro","pt":"Outros","ru":"Другое"}
+  }
+}

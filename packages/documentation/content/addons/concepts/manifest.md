@@ -18,7 +18,7 @@ The manifest is validated before the addon is packaged or installed. Unknown top
   "id": "com.example.catalog",
   "name": "Example catalog",
   "version": "1.2.0",
-  "compatibleVersion": "^3.13.0",
+  "compatibleVersion": "4.0.0-tv || 4.0.0-mobile",
   "type": "source",
   "main": "dist/index.js",
   "icon": "assets/icon.svg",
@@ -83,13 +83,14 @@ Only declare optional properties that the addon actually uses. In particular, do
 | `id` | Yes | Globally unique and stable reverse-domain identifier, for example `com.example.catalog`. Changing it creates a different addon rather than an update. |
 | `name` | Yes | Short human-readable name displayed by StreamShare. |
 | `version` | Yes | Addon package version in strict semantic-version format, such as `1.2.0` or `2.0.0-beta.1`. |
-| `compatibleVersion` | Yes | Semantic-version range of compatible StreamShare application versions, such as `^3.13.0`. See [addon compatibility](../compatibility.md). |
+| `compatibleVersion` | Yes | Semantic-version range of compatible StreamShare application versions, such as `4.0.0-tv \|\| 4.0.0-mobile`. See [addon compatibility](../compatibility.md). |
 | `type` | Yes | Runtime contract implemented by the addon. Public values are `automation` and `source`; `player` is reserved and must not be used by third-party addons yet. |
 | `main` | Yes | Package-relative path of the compiled JavaScript entry point. `dist/index.js` is recommended. This is an output path, not the TypeScript source path. |
 | `icon` | No | Package-relative SVG, PNG or WebP file displayed by the host. See [Declaring an icon](#declaring-an-icon). |
 | `iconAppearance` | No | Rendering policy for `icon`: `auto`, `monochrome` or `original`. Defaults to `auto`. |
 | `author` | Yes | Publisher or maintainer name displayed to users. |
 | `description` | Yes | Concise user-facing explanation of the addon's purpose. |
+| `translations` | No | Localized descriptions, field labels, choices, actions and messages. See [Translations](#translations). |
 | `adult` | No | Set to `true` when every catalog entry and playback source exposed by the addon is intended for adults. StreamShare can then hide the addon and its data while parental controls are locked. Omitted values default to `false`. |
 
 Paths in `main` and `icon` must stay inside the addon package. Absolute paths, URLs, parent traversal (`..`), query strings and fragments are rejected.
@@ -108,6 +109,58 @@ addon as adult; there is currently no per-item adult declaration.
 - `automation` implements `IAutomationPlugin` and can expose actions or react to subscribed host events.
 - `source` implements `ISourcePlugin` and exposes a browsable or searchable media source.
 - `player` has no public third-party contract yet. Its presence in the type union is reserved for future compatibility, not an invitation to implement it.
+
+## Translations
+
+On StreamShare 4 for Android TV, phones and tablets, use `translations` to follow the viewer's interface language. Keep the original description and labels in the manifest. Older hosts use those defaults. The addon's name, publisher, identifiers, permissions, saved configuration and action parameters stay the same in every language.
+
+For the catalog example above, add this property to the manifest. The `region` key, the choice value `na` and the action ID `refresh` come from the original declarations.
+
+```json
+{
+  "translations": {
+    "de": {
+      "description": "Ergänzt einen Beispielkatalog.",
+      "config": {
+        "region": {
+          "label": "Katalogregion",
+          "options": { "na": "Nordamerika" }
+        }
+      },
+      "actions": {
+        "refresh": {
+          "label": "Katalog aktualisieren",
+          "description": "Lädt die neuesten Katalogdaten."
+        }
+      },
+      "messages": { "updated": "Aktualisierte Titel · {count}" }
+    }
+  }
+}
+```
+
+- Use a two- or three-letter language code with an optional two-letter or three-digit region, such as `de`, `en-GB` or `es-419`. Matching ignores case. Use a hyphen and declare each locale once.
+- Each entry falls back independently. A request for `en-GB` tries `en-GB`, then `en`, then the original text. Include a base language to cover viewers without a region. A block for `en-GB` alone does not match `en`.
+- Key `config` by field key and `actions` by action ID. To translate an action input, put its field translation under `actions.<id>.inputs.<key>`. Both kinds of field accept `label` and, for selects, `options`. Identify a choice by its value written as a string. Avoid ambiguous choices such as the number `1` and the string `"1"` in the same select.
+- Omit untranslated entries. The validator rejects blank text, unknown references and changes to functional properties inside a translation.
+
+### Messages from addon code
+
+Use `messages` for text your addon generates, such as folder titles, notifications and progress. During interactive use and background work, supporting hosts provide `api.runtime.language` and the matching `api.runtime.messages` for the current invocation. The interface language is independent of audio, subtitles and media metadata. Read the current messages each time the addon starts and keep stable IDs for stored items.
+
+```ts
+import {formatAddonMessage, type IPluginAPI} from '@streamshare/plugin-sdk';
+
+function reportUpdate(api: IPluginAPI, count: number) {
+  const text = formatAddonMessage(api.runtime, 'updated', 'Updated titles · {count}', {count});
+  api.setActionProgress(text);
+  api.toast(text);
+}
+```
+
+Use a stable message key and identical placeholder names in every language and in the fallback. Names inside braces start with a letter and may include digits and underscores. Pass every value to the formatter. The formatter uses the fallback if the host supplies no translation or if the translated placeholders differ. It substitutes plain text once. It leaves missing values as placeholders.
+
+Test the default language, a complete translation and a partial translation. Check that selecting a translated option still sends the original value. A change to the interface language applies to new invocations. Previously saved notifications keep their original wording.
 
 ## Declaring an icon
 
@@ -157,6 +210,7 @@ when either adaptive or original rendering is acceptable.
 | Property | Required | Description and rules |
 | --- | --- | --- |
 | `permissions.network` | Yes | Array of permitted network hosts. Use `[]` when no network access is required. Values are exact hosts, leading wildcards such as `*.example.com`, or `*`. Schemes, ports and paths are not allowed. |
+| `permissions.videoFeeds` | No | Set to `true` for a source that can display [viewer-approved video RSS feeds](../guides/network-access.md#video-rss-feeds). This does not add hosts to the network allowlist. |
 | `permissions.extended_runtime` | No | When `true`, allows explicitly long interactive work to use the host's extended time limit. It is not required for ordinary actions and does not make a task durable. |
 
 Network permissions are reviewed during installation or update. See [Network access](../guides/network-access.md) for matching and least-privilege guidance.

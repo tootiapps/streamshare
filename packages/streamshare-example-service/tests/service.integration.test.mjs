@@ -75,7 +75,7 @@ const tmdbApi = {
         number_of_seasons: 1,
         in_production: true,
         genres: [{ id: 18 }],
-        seasons: [{
+        seasons: [{ id: 100, name: 'Specials', season_number: 0 }, {
           id: 1400,
           name: 'Season 1',
           overview: 'The first season.',
@@ -86,6 +86,12 @@ const tmdbApi = {
           vote_average: 8,
         }],
       };
+    }
+    if (pathname === '/tv/1399/season/0') {
+      return { id: 100, season_number: 0, episodes: [
+        { id: 101, name: 'Special', season_number: 0, episode_number: 1 },
+        { id: 102, name: 'Invalid episode', season_number: 0, episode_number: 0 },
+      ] };
     }
     if (pathname === '/tv/1399/season/1') {
       return {
@@ -223,6 +229,13 @@ test('navigates from a series to seasons and episodes', async () => {
   const seasonsPage = parseStreamShareResponse(await json(`/search?mediaType=season&tmdbId=${show.tmdb.id}&limit=10`));
   const season = seasonsPage.items.find((item) => item.type === 'season');
   assert.ok(season);
+  assert.equal(season.seasonNumber, 1);
+  assert.equal(seasonsPage.pagination.totalItems, 1);
+  const specials = parseStreamShareResponse(await json(`/search?mediaType=episode&tmdbId=${show.tmdb.id}&season=0`));
+  assert.deepEqual(specials.items.map(item => [item.season, item.episode]), [[0, 1]]);
+  const withSpecials = parseStreamShareResponse(await json(`/search?mediaType=season&tmdbId=${show.tmdb.id}&includeSpecials=1&limit=1`));
+  assert.equal(withSpecials.pagination.totalItems, 2);
+  assert.equal(withSpecials.items[0].seasonNumber, 0);
 
   const episodesPage = parseStreamShareResponse(await json(`/search?mediaType=episode&tmdbId=${show.tmdb.id}&season=${season.seasonNumber}&limit=10`));
   assert.equal(episodesPage.items.length, 2);

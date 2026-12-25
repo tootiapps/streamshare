@@ -51,6 +51,9 @@ export interface RemoteMediaMetadata {
   overview?: string;
   artworkUrl?: string;
   contentType?: string;
+  /** Optional, temporary subtitle paths for a local file. Resolve only on the video relay's origin.
+   * Paths are private to the load command and must not be echoed in playback state. */
+  localSubtitles?: Array<{ path: string; language?: string; name?: string; default?: boolean; forced?: boolean }>;
   /** Sender-owned opaque values that receivers must preserve without interpreting. */
   customData?: Record<string, unknown>;
 }
@@ -84,6 +87,9 @@ export interface RemotePlaybackUiState {
 }
 
 export interface RemotePlaybackState {
+  /** With "media", the session and metadata describe the active item, including local playback. */
+  sessionScope?: 'media';
+  /** Opaque identity for one load, stable while seeking, pausing and reconnecting. */
   sessionId?: string;
   status: RemotePlaybackStatus;
   positionMs: number;

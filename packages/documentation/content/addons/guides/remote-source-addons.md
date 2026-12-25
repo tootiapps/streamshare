@@ -197,7 +197,7 @@ addons](./tmdb-metadata.md).
 
 ## Test the complete user path
 
-Parser tests alone cannot validate a source addon. In development mode, exercise:
+Test the source on each supported device. Cover the following scenarios.
 
 1. search, browse, recent items and next-page navigation;
 2. movie, generic-video and complete series hierarchies;
@@ -212,6 +212,7 @@ Parser tests alone cannot validate a source addon. In development mode, exercise
 11. remote-control operation on a supported TV device when configuration is meant
    for television use.
 
-Use [development mode](./development-mode.md) for runtime logs and reloads, and
-start with the deterministic [Example Catalog Source](../examples/catalog-source-addon.md)
-before adding remote transport and parsing.
+Start with the [Example Catalog Source](../examples/catalog-source-addon.md)
+before adding remote transport and parsing. [Install a test ZIP or use a signed
+repository](./development-mode.md) on each device. On a TV that offers a local
+CLI port, you can also reload changes during development.

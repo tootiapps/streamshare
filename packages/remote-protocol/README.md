@@ -43,6 +43,8 @@ Protocol v1 is identified by `STREAMSHARE_REMOTE_PROTOCOL_VERSION`. Breaking
 wire changes require a new protocol version; compatible additions may be made
 without changing the version.
 
+Version 1.1.0 adds optional `metadata.localSubtitles` for local video transfers and `sessionScope: "media"` for receivers that identify each loaded title. Keep protocol version 1. Omit private subtitle paths from playback state and handle older receivers that omit the session scope.
+
 See [PROTOCOL.md](./PROTOCOL.md) for discovery, pairing, authentication,
 playback, track selection, and interface-navigation requirements.
 

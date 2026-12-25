@@ -31,6 +31,7 @@ export function createServiceManifest(auth?: ServiceAuthentication) {
                 { id: 'tmdbId', role: 'tmdbId', label: 'TMDB ID', type: 'text', hidden: true },
                 { id: 'genre', role: 'genre', label: 'TMDB genre ID', type: 'text' },
                 { id: 'year', role: 'year', label: 'Year', type: 'text' },
+                { id: 'includeSpecials', label: 'Include season zero', type: 'text', hidden: true },
                 { id: 'season', role: 'season', label: 'Season', type: 'text', hidden: true },
                 { id: 'episode', role: 'episode', label: 'Episode', type: 'text', hidden: true },
                 {

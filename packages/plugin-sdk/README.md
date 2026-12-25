@@ -104,20 +104,22 @@ host without a scheme, port or path:
 
 - `api.example.com` allows exactly that host;
 - `*.example.com` allows the apex and its subdomains;
-- `"*"` allows every HTTP(S) and WebSocket host.
+- `"*"` matches every host for supported requests.
 
 Prefer the narrowest possible allowlist. StreamShare presents requested
 permissions to the user before installation or an update that expands access.
 
+## StreamShare 4 on Android
+
+For TV and touch devices, declare `"compatibleVersion": "4.0.0-tv || 4.0.0-mobile"` after testing both targets. Use CLI 1.1.0 or later for the TV checks and repository commands.
+
+- Provide default text and optional `translations`. Read `api.runtime.language` and `api.runtime.messages` when available.
+- Use `addonCategories` for repository topic codes and `addonCategoryLabel` for translated labels.
+- Source addons can declare `permissions.videoFeeds` to use viewer-approved subscriptions. Handle missing or empty `api.runtime.videoFeeds` and use the provided playback references unchanged.
+
 ## Development mode
 
-Run the addon development server with the CLI and register the displayed
-`host:port` in StreamShare. A physical phone or TV must use the development
-computer's reachable LAN address rather than `localhost`.
-
-Development-mode background tasks retrieve the current development bundle on
-each invocation. The server must remain reachable and every requested host must
-still satisfy the addon's network permission.
+Install a ZIP or use a signed test repository on phones and tablets. For live updates on a TV that offers a local CLI port, start the server with `streamshare-plugin-cli dev --tv --app-version 4.0.0-tv`. Forward the port with the command printed by the CLI and review the addon on the TV. See the [development guide](https://docs.tootiapps.com/addons/guides/development-mode) for setup and cleanup.
 
 ## Documentation
 
@@ -125,9 +127,3 @@ still satisfy the addon's network permission.
 - [Manifest reference](https://docs.tootiapps.com/addons/concepts/manifest)
 - [Development mode](https://docs.tootiapps.com/addons/guides/development-mode)
 - [Background tasks](https://docs.tootiapps.com/addons/guides/background-tasks)
-
-Build the package declarations with:
-
-```bash
-pnpm --filter @streamshare/plugin-sdk build
-```

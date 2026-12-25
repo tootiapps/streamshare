@@ -86,7 +86,7 @@ Use the assistant for one observable slice at a time:
 4. Model series, seasons and episodes as distinct IDs and containers.
 5. Add source-selection variants and `resolvePlayback()`.
 6. Add configuration, with preferences separated from filters and exclusions.
-7. Test in development mode on every supported interaction model.
+7. Test with touch controls and a TV remote when supporting both device types.
 
 Require a test or a concrete runtime observation for each slice. Small steps make
 it easier to identify whether a regression comes from parsing, identity, source
@@ -135,8 +135,8 @@ pnpm build
 pnpm test # when the project defines this script
 ```
 
-Then connect through [development mode](./development-mode.md) and test the real
-user path. A successful typecheck does not prove correct pagination, stable
+Then [install the test addon](./development-mode.md) on each supported device
+and test the real user path. A successful typecheck does not prove correct pagination, stable
 identity, remote-control operation, provider tolerance or playback resolution.
 
 Review the final diff and answer these questions before distribution:

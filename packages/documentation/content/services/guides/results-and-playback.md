@@ -26,7 +26,9 @@ The runtime validator applies these constraints:
 - `year` is a four-digit integer;
 - `voteCount` is a non-negative integer;
 - playable items contain at least one valid link;
-- season and episode numbers are one-based positive integers.
+- season numbers are non-negative integers. Season zero groups specials. Episode numbers start at one.
+
+Older clients can reject a whole page containing season zero. To support them, the demonstration service declares a hidden text parameter named `includeSpecials`. Clients send `includeSpecials=1` on season searches when this parameter is available. The service includes specials before calculating page totals. Request `season=0` to retrieve special episodes and keep that value when resolving playback.
 
 Provide `productionDate` in `YYYY-MM-DD` form. Protocol v1 describes that format, although the current runtime validator only verifies that the value is a string.
 
