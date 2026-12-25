@@ -14,12 +14,12 @@
     "docs:build": "pnpm --filter @streamshare/documentation build",
     "security:docs-assets": "node scripts/check-documentation-assets.mjs",
     "audit:prod": "pnpm audit --prod",
-    "ci": "pnpm run test && pnpm run docs:typecheck && pnpm run security:docs-assets && pnpm run docs:build && pnpm exec changeset status && pnpm run audit:prod",
+    "ci": "pnpm run test && pnpm run docs:typecheck && pnpm run security:docs-assets && pnpm run docs:build && pnpm exec changeset status && pnpm audit",
     "release:check": "pnpm run ci && pnpm --filter @streamshare/plugin-sdk release:check && pnpm --filter @streamshare/plugin-cli release:check && pnpm --filter @streamshare/service release:check && pnpm --filter @streamshare/remote-protocol release:check",
     "changeset": "changeset",
     "version-packages": "changeset version"
   },
   "devDependencies": {
-    "@changesets/cli": "3.0.1"
+    "@changesets/cli": "3.2.0"
   }
 }
