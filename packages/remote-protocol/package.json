@@ -1,6 +1,6 @@
 {
   "name": "@streamshare/remote-protocol",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Versioned protocol shared by StreamShare remote playback senders and receivers",
   "type": "module",
   "main": "./dist/index.js",
