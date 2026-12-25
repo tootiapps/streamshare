@@ -23,7 +23,7 @@ function run(args, cwd = exampleRoot) {
   });
 }
 
-test('prints discoverable help and package version', () => {
+test('prints discoverable help and package version', async () => {
   const help = run(['--help']);
   assert.equal(help.status, 0, help.stderr);
   assert.match(help.stdout, /validate \[--app-version/);
@@ -35,7 +35,8 @@ test('prints discoverable help and package version', () => {
   assert.match(invalid.stderr, /1024/);
   const version = run(['--version'], packageRoot);
   assert.equal(version.status, 0, version.stderr);
-  assert.match(version.stdout.trim(), /^1\.0\.0$/);
+  const manifest = JSON.parse(await readFile(path.join(packageRoot, 'package.json'), 'utf8'));
+  assert.equal(version.stdout.trim(), manifest.version);
 });
 
 test('validates the public example and its application compatibility', () => {
@@ -61,6 +62,14 @@ test('TV validation accepts source and automation addons before opening a port',
   const source = run(['validate', '--tv', '--app-version', '4.0.0-tv'],
     path.join(repositoryRoot, 'packages/example-source-addon'));
   assert.equal(source.status, 0, source.stderr);
+});
+
+test('the mobile version accepts both examples', () => {
+  for (const example of ['example-plugin', 'example-source-addon']) {
+    const validation = run(['validate', '--app-version', '4.0.0-mobile'],
+      path.join(repositoryRoot, 'packages', example));
+    assert.equal(validation.status, 0, validation.stderr);
+  }
 });
 
 test('TV warns about ignored events and rejects reserved player addons', async t => {

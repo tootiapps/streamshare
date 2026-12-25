@@ -7,7 +7,9 @@ This package is intentionally independent from `@streamshare/plugin-sdk`:
 - a **service** is a remote HTTP API that returns JSON;
 - a **plugin** runs inside the StreamShare plugin sandbox and uses host capabilities.
 
-Keeping the protocols separate prevents server projects from depending on the plugin runtime. The StreamShare application imports this package directly, so service authors and the application always compile against the same definitions.
+Use the service package on your server to describe endpoints and validate responses. StreamShare 4 for Android TV, phones and tablets uses protocol version 1. The package version is independent of the protocol version.
+
+For specials, return season zero and a positive episode number. Package versions before 1.0.3 reject season zero. See [results and playback](https://docs.tootiapps.com/services/guides/results-and-playback) for compatibility with earlier clients.
 
 ## Install
 

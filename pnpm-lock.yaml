@@ -136,6 +136,9 @@ importers:
         specifier: ^6.1.1
         version: 6.1.1
     devDependencies:
+      sdk-minimum:
+        specifier: npm:@streamshare/plugin-sdk@1.0.0
+        version: '@streamshare/plugin-sdk@1.0.0'
       typescript:
         specifier: ^5.0.0
         version: 5.9.3
@@ -2007,6 +2010,10 @@ packages:
   '@slorber/remark-comment@1.0.0':
     resolution: {integrity: sha512-RCE24n7jsOj1M0UPvIQCHTe7fI0sFL4S2nwKVWwHyVr/wI/H8GosgsJGyhnsZoGFnD/P2hLf1mSbrrgSLN93NA==}
 
+  '@streamshare/plugin-sdk@1.0.0':
+    resolution: {integrity: sha512-bpibiUqGAsYpcpZKbTKhNMOo4MDG3VOcCzC1myMXJGmqfo0t/Zcs2W6Dr52cepc2eoB4YGPVI4ON5DeO+/oxEg==}
+    engines: {node: '>=20'}
+
   '@svgr/babel-plugin-add-jsx-attribute@8.0.0':
     resolution: {integrity: sha512-b9MIk7yhdS1pMCZM8VeNfUlSKVRhsHZNMl5O9SfaX0l0t5wjdgu4IDzGB8bpnGBBOjGST3rRFVsaaEtI4W6f7g==}
     engines: {node: '>=14'}
@@ -3559,6 +3566,7 @@ packages:
   image-size@2.0.2:
     resolution: {integrity: sha512-IRqXKlaXwgSMAMtpNzZa1ZAe8m+Sa1770Dhk8VkSsP9LS+iHD62Zd8FQKs8fbPiagBE7BzoFX23cxFnwshpV6w==}
     engines: {node: '>=16.x'}
+    deprecated: Use latest 2.x please
     hasBin: true
 
   immediate@3.3.0:
@@ -8652,6 +8660,10 @@ snapshots:
       micromark-factory-space: 1.1.0
       micromark-util-character: 1.2.0
       micromark-util-symbol: 1.1.0
+
+  '@streamshare/plugin-sdk@1.0.0':
+    dependencies:
+      compare-versions: 6.1.1
 
   '@svgr/babel-plugin-add-jsx-attribute@8.0.0(@babel/core@7.29.7)':
     dependencies:

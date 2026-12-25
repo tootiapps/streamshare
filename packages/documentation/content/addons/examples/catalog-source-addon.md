@@ -18,7 +18,7 @@ contract.
   "id": "com.tootiapps.streamshare.catalog-example",
   "name": "Example Catalog Source",
   "version": "1.0.0",
-  "compatibleVersion": "^3.13.0",
+  "compatibleVersion": "^3.13.0 || 4.0.0-tv || 4.0.0-mobile",
   "type": "source",
   "main": "dist/index.js",
   "author": "TootiApps",
@@ -170,11 +170,12 @@ The fictional episode URLs are placeholders and are not expected to play.
 From the example project directory:
 
 ```bash
-pnpm validate
+pnpm exec streamshare-plugin-cli validate --tv --app-version 4.0.0-tv
+pnpm exec streamshare-plugin-cli validate --app-version 4.0.0-mobile
 pnpm test
-pnpm dev
+pnpm build
 ```
 
-The tests cover capabilities, hierarchy, filtering, sorting, pagination, recents
+Install the ZIP or follow the [TV development workflow](../guides/development-mode.md#android-tv-with-a-local-cli-port). The tests cover capabilities, hierarchy, filtering, sorting, pagination, recents
 and playback resolution. Follow [Build a source addon](../guides/source-addons.md)
 for the design rules behind each method.

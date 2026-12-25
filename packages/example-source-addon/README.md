@@ -16,10 +16,13 @@ From the repository root:
 
 ```bash
 pnpm --filter @streamshare/example-source-addon typecheck
-pnpm --filter @streamshare/example-source-addon validate
+pnpm --filter @streamshare/example-source-addon exec streamshare-plugin-cli validate --tv --app-version 4.0.0-tv
+pnpm --filter @streamshare/example-source-addon exec streamshare-plugin-cli validate --app-version 4.0.0-mobile
 pnpm --filter @streamshare/example-source-addon test
-pnpm --filter @streamshare/example-source-addon dev
+pnpm --filter @streamshare/example-source-addon build
 ```
 
 The package remains `private` until the SDK and example-publication process are
 approved. These commands build and test local artifacts but never publish them.
+
+Use the ZIP on Android phones, tablets or TVs. For live updates on compatible TVs, see [Development mode](https://docs.tootiapps.com/addons/guides/development-mode).

@@ -18,7 +18,7 @@ The manifest is validated before the addon is packaged or installed. Unknown top
   "id": "com.example.catalog",
   "name": "Example catalog",
   "version": "1.2.0",
-  "compatibleVersion": "^3.13.0",
+  "compatibleVersion": "4.0.0-tv || 4.0.0-mobile",
   "type": "source",
   "main": "dist/index.js",
   "icon": "assets/icon.svg",
@@ -83,7 +83,7 @@ Only declare optional properties that the addon actually uses. In particular, do
 | `id` | Yes | Globally unique and stable reverse-domain identifier, for example `com.example.catalog`. Changing it creates a different addon rather than an update. |
 | `name` | Yes | Short human-readable name displayed by StreamShare. |
 | `version` | Yes | Addon package version in strict semantic-version format, such as `1.2.0` or `2.0.0-beta.1`. |
-| `compatibleVersion` | Yes | Semantic-version range of compatible StreamShare application versions, such as `^3.13.0`. See [addon compatibility](../compatibility.md). |
+| `compatibleVersion` | Yes | Semantic-version range of compatible StreamShare application versions, such as `4.0.0-tv \|\| 4.0.0-mobile`. See [addon compatibility](../compatibility.md). |
 | `type` | Yes | Runtime contract implemented by the addon. Public values are `automation` and `source`; `player` is reserved and must not be used by third-party addons yet. |
 | `main` | Yes | Package-relative path of the compiled JavaScript entry point. `dist/index.js` is recommended. This is an output path, not the TypeScript source path. |
 | `icon` | No | Package-relative SVG, PNG or WebP file displayed by the host. See [Declaring an icon](#declaring-an-icon). |
@@ -112,7 +112,7 @@ addon as adult; there is currently no per-item adult declaration.
 
 ## Translations
 
-On Android TV hosts that support addon translations, use `translations` to follow the viewer's interface language. Keep the original description and labels in the manifest. Older hosts use those defaults. The addon's name, publisher, identifiers, permissions, saved configuration and action parameters stay the same in every language.
+On StreamShare 4 for Android TV, phones and tablets, use `translations` to follow the viewer's interface language. Keep the original description and labels in the manifest. Older hosts use those defaults. The addon's name, publisher, identifiers, permissions, saved configuration and action parameters stay the same in every language.
 
 For the catalog example above, add this property to the manifest. The `region` key, the choice value `na` and the action ID `refresh` come from the original declarations.
 

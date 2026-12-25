@@ -16,6 +16,7 @@
     "dist",
     "README.md",
     "PROTOCOL.md",
+    "CHANGELOG.md",
     "LICENSE"
   ],
   "sideEffects": false,

@@ -14,9 +14,11 @@ From the repository root:
 
 ```bash
 pnpm --filter @streamshare/example-hello-addon typecheck
-pnpm --filter @streamshare/example-hello-addon validate
+pnpm --filter @streamshare/example-hello-addon exec streamshare-plugin-cli validate --tv --app-version 4.0.0-tv
+pnpm --filter @streamshare/example-hello-addon exec streamshare-plugin-cli validate --app-version 4.0.0-mobile
 pnpm --filter @streamshare/example-hello-addon build
-pnpm --filter @streamshare/example-hello-addon dev
 ```
 
 The build produces a local ZIP archive for installation testing. Neither the package nor the archive is published by these commands.
+
+Use the ZIP on Android phones, tablets or TVs. For live updates on compatible TVs, see [Development mode](https://docs.tootiapps.com/addons/guides/development-mode).

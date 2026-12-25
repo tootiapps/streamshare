@@ -2,14 +2,11 @@
 
 All notable changes to `@streamshare/plugin-sdk` will be recorded here.
 
-## Unreleased
+## 1.0.0
 
 - Add multiple-choice addon configuration fields with JSON-array runtime serialization.
 - Add safe, colorable custom tags for playable source variants.
 - Preserve source-specific item identity when selecting playback after host metadata enrichment.
-
-## 1.0.0
-
 - Initial public addon contracts for automation and source addons.
 - Typed manifest validation and application compatibility checks.
 - Typed interactive and headless runtime capabilities.

@@ -6,7 +6,11 @@
   },
   "application": {
     "minimum": "3.13.0",
-    "latestTested": "3.14.0"
+    "latestTested": "3.14.0",
+    "targets": {
+      "tv": "4.0.0-tv",
+      "mobile": "4.0.0-mobile"
+    }
   },
   "platforms": {
     "androidInteractive": true,

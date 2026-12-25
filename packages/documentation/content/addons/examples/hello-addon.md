@@ -14,7 +14,7 @@ The Hello addon is the smallest complete StreamShare automation addon. It demons
   "id": "com.tootiapps.streamshare.hello",
   "name": "Hello StreamShare",
   "version": "1.0.0",
-  "compatibleVersion": "^3.13.0 || 4.0.0-tv",
+  "compatibleVersion": "^3.13.0 || 4.0.0-tv || 4.0.0-mobile",
   "type": "automation",
   "main": "dist/index.js",
   "author": "TootiApps",
@@ -111,4 +111,4 @@ pnpm build
 
 The build validates the manifest, bundles the entry point and creates a local installation ZIP. It does not publish the addon.
 
-For an iterative workflow, run `pnpm dev` and follow the [development-mode guide](../guides/development-mode.md).
+Install the ZIP on your test device. For live updates on compatible TVs, follow the [development-mode guide](../guides/development-mode.md).

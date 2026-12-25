@@ -23,6 +23,8 @@ test('keeps the shipped compatibility matrix aligned with the package version', 
   assert.equal(compatibility.package.latestTested, servicePackage.version);
   assert.match(compatibility.application.minimum, /^\d+\.\d+\.\d+$/);
   assert.match(compatibility.application.latestTested, /^\d+\.\d+\.\d+$/);
+  assert.match(compatibility.application.targets.tv, /^\d+\.\d+\.\d+-tv$/);
+  assert.match(compatibility.application.targets.mobile, /^\d+\.\d+\.\d+-mobile$/);
 });
 
 test('allows season zero for specials while keeping episode numbers positive', () => {
