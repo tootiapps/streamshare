@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "sdk": {
     "minimum": "1.0.0",
-    "latestTested": "1.0.0"
+    "latestTested": "1.1.0"
   },
   "application": {
     "minimum": "3.13.0",
