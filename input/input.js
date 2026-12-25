@@ -13,6 +13,9 @@ const messages = {
     compare: 'La TV affiche déjà un code ?',
     invalid: 'Vérifiez l’adresse et retirez les identifiants éventuels.',
     check: 'Comparez ce code et le domaine sur la TV. Si tout correspond, choisissez « Utiliser l’adresse » sur la TV.',
+    compatible: 'Envoyer en mode compatible',
+    fallback: 'Envoi non confirmé. Si le QR code est toujours sur la TV, essayez le mode compatible sans quitter cette page.',
+    verify: 'Seule la TV peut confirmer la réception. Si elle affiche toujours le QR code, vérifiez le réseau local et essayez dans un nouvel onglet.',
     tab: 'Essayer dans un nouvel onglet',
   },
   en: {
@@ -27,6 +30,9 @@ const messages = {
     compare: 'Already see a code on the TV?',
     invalid: 'Check the address and remove any embedded credentials.',
     check: 'Check this code and the domain on your TV. If both match, choose “Use address” on the TV.',
+    compatible: 'Send in compatibility mode',
+    fallback: 'Delivery unconfirmed. If the TV still shows the QR code, try compatibility mode on this page.',
+    verify: 'Only the TV can confirm receipt. If it still shows the QR code, check your local network and try a new tab.',
     tab: 'Try in a new tab',
   },
   de: {
@@ -41,6 +47,9 @@ const messages = {
     compare: 'Zeigt der Fernseher schon einen Code?',
     invalid: 'Prüfen Sie die Adresse und entfernen Sie ggf. die Anmeldedaten.',
     check: 'Vergleichen Sie Code und Domain am Fernseher. Stimmen beide überein, wählen Sie dort „Adresse einsetzen“.',
+    compatible: 'Im Kompatibilitätsmodus senden',
+    fallback: 'Empfang nicht bestätigt. Zeigt der Fernseher noch den QR-Code? Versuchen Sie den Kompatibilitätsmodus auf dieser Seite.',
+    verify: 'Nur der Fernseher kann den Empfang bestätigen. Ist der QR-Code noch sichtbar, prüfen Sie das lokale Netzwerk und versuchen Sie es in einem neuen Tab.',
     tab: 'In neuem Tab versuchen',
   },
   es: {
@@ -55,6 +64,9 @@ const messages = {
     compare: '¿Ya ves un código en la TV?',
     invalid: 'Comprueba la dirección y elimina las credenciales si las hay.',
     check: 'Comprueba el código y el dominio en la TV. Si coinciden, elige «Usar dirección» en la TV.',
+    compatible: 'Enviar en modo compatible',
+    fallback: 'Envío sin confirmar. Si el código QR sigue en la TV, prueba el modo compatible en esta página.',
+    verify: 'Solo la TV puede confirmar la recepción. Si sigue mostrando el código QR, comprueba la red local y prueba en otra pestaña.',
     tab: 'Probar en otra pestaña',
   },
   it: {
@@ -69,6 +81,9 @@ const messages = {
     compare: 'La TV mostra già un codice?',
     invalid: 'Controlla l’indirizzo e rimuovi eventuali credenziali.',
     check: 'Verifica il codice e il dominio sulla TV. Se corrispondono, scegli «Usa indirizzo» sulla TV.',
+    compatible: 'Invia in modalità compatibile',
+    fallback: 'Invio non confermato. Se la TV mostra ancora il codice QR, prova la modalità compatibile su questa pagina.',
+    verify: 'Solo la TV può confermare la ricezione. Se mostra ancora il codice QR, controlla la rete locale e prova in una nuova scheda.',
     tab: 'Prova in una nuova scheda',
   },
   pt: {
@@ -83,6 +98,9 @@ const messages = {
     compare: 'A TV já mostra um código?',
     invalid: 'Verifique o endereço e remova eventuais credenciais.',
     check: 'Verifique o código e o domínio na TV. Se coincidirem, escolha «Usar endereço» na TV.',
+    compatible: 'Enviar em modo compatível',
+    fallback: 'Envio por confirmar. Se a TV ainda mostrar o código QR, experimente o modo compatível nesta página.',
+    verify: 'Só a TV pode confirmar a receção. Se ainda mostrar o código QR, verifique a rede local e experimente um novo separador.',
     tab: 'Tentar num novo separador',
   },
   ru: {
@@ -97,6 +115,9 @@ const messages = {
     compare: 'На телевизоре уже есть код?',
     invalid: 'Проверьте адрес и удалите из него учётные данные.',
     check: 'Сверьте код и домен на телевизоре. Если всё верно, выберите «Использовать адрес» на ТВ.',
+    compatible: 'Отправить в режиме совместимости',
+    fallback: 'Доставка не подтверждена. Если на телевизоре по-прежнему виден QR-код, попробуйте режим совместимости на этой странице.',
+    verify: 'Только телевизор может подтвердить получение. Если он всё ещё показывает QR-код, проверьте локальную сеть и попробуйте открыть новую вкладку.',
     tab: 'Открыть в новой вкладке',
   },
 };
@@ -147,11 +168,12 @@ async function seal(ticket, address, code) {
 }
 
 // Only the sealed message is included in this separate, user-initiated form.
-function sendInTab(endpoint, packet) {
+function sendForm(endpoint, packet, newTab) {
   const post = document.createElement('form');
   post.method = 'post';
   post.action = endpoint;
-  post.target = '_blank';
+  // The TV responds with 204, leaving the comparison code on this page.
+  post.target = newTab ? '_blank' : '_self';
   post.rel = 'noopener noreferrer';
   const data = document.createElement('input');
   data.type = 'hidden';
@@ -159,8 +181,7 @@ function sendInTab(endpoint, packet) {
   data.value = packet;
   post.append(data);
   document.body.append(post);
-  post.submit();
-  post.remove();
+  try { post.submit(); } finally { post.remove(); }
 }
 
 // Querying the permission does not open a prompt. Only a user-initiated POST contacts the TV.
@@ -194,6 +215,7 @@ function start(ticket) {
   tab.textContent = t.tab;
 
   let permission;
+  const iPhone = /\biPhone\b/i.test(navigator.userAgent);
   let packet;
   let code;
   let active;
@@ -232,21 +254,21 @@ function start(ticket) {
 
   function updatePermission() {
     const state = permission?.state;
-    const notice = state === 'denied' ? t.denied : state === 'granted' ? '' : t.prompt;
+    const notice = state === 'denied' ? t.denied : state === 'granted' || (iPhone && !permission) ? '' : t.prompt;
     byId('privacy').textContent = notice ? notice + ' ' + t.privacy : t.privacy;
     if (finished || active || !packet || !output.hidden) return;
-    statusLine.textContent = state === 'denied' ? t.denied : t.unconfirmed;
+    statusLine.textContent = !permission ? t.fallback : state === 'denied' ? t.denied : t.unconfirmed;
+    retry.textContent = permission ? t.retry : t.compatible;
     retry.hidden = false;
     compare.hidden = state === 'denied';
-    // Browsers without local network permission support may block a cross-origin fetch.
-    tab.hidden = !!permission;
+    tab.hidden = true;
   }
 
   updatePermission();
-  localPermission().then(result => {
-    if (finished || !result) return;
+  const permissionCheck = localPermission().then(result => {
+    if (finished) return;
     permission = result;
-    permission.onchange = updatePermission;
+    if (permission) permission.onchange = updatePermission;
     updatePermission();
   });
 
@@ -293,19 +315,28 @@ function start(ticket) {
     updatePermission();
   }
 
-  retry.onclick = () => transmit();
+  // A browser without local-network permission support may block HTTPS → HTTP
+  // fetch before sending anything. Keep the form submission on a user gesture.
+  retry.onclick = () => permission ? transmit() : tryForm(false);
   compare.onclick = () => {
+    if (finished || Date.now() >= deadline) return expire();
     compare.hidden = true;
     output.textContent = code;
     output.hidden = false;
     statusLine.textContent = t.check;
   };
-  tab.onclick = () => {
+  function tryForm(newTab) {
     if (finished || Date.now() >= deadline) return expire();
-    sendInTab(ticket.endpoint, packet);
-    tab.hidden = true;
-    compare.onclick();
-  };
+    if (!packet || active || permission) return;
+    hideActions();
+    output.textContent = code;
+    output.hidden = false;
+    statusLine.textContent = t.check + ' ' + t.verify;
+    tab.hidden = newTab;
+    try { sendForm(ticket.endpoint, packet, newTab); }
+    catch { statusLine.textContent = t.unconfirmed; retry.hidden = false; }
+  }
+  tab.onclick = () => tryForm(true);
 
   form.onsubmit = async event => {
     event.preventDefault();
@@ -324,6 +355,7 @@ function start(ticket) {
     code = String(100000 + crypto.getRandomValues(new Uint32Array(1))[0] % 900000);
     try {
       const sealed = await seal(ticket, address, code);
+      if (iPhone) await permissionCheck;
       if (finished) return;
       packet = sealed;
     } catch {
@@ -331,6 +363,9 @@ function start(ticket) {
     } finally { input.value = ''; }
     form.hidden = true;
     byId('title').textContent = new URL(address).hostname;
+    // On iPhone, avoid a blocked fetch when local-network permissions are
+    // unsupported. An explicit permission state always takes precedence.
+    if (iPhone && !permission) return tryForm(false);
     await transmit(firstPermission);
   };
 }
